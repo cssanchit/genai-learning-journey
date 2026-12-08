@@ -2,6 +2,12 @@
 
 The learning milestones are designed for a standard CPU runtime. The FLAN-T5-small lab uses CPU for both generation and a four-example LoRA training run. Allow several hundred MB for the initial public checkpoint download and start with one question at a time. Colab hardware and usage limits change, and access is not guaranteed; there is no fixed quota or guaranteed reset time. See the [official Colab FAQ](https://research.google.com/colaboratory/faq.html).
 
+## Keep your work
+
+When you open a course notebook from GitHub, sign in to Colab and choose **File → Save a copy in Drive**. Edit the copy that opens and return to it from Drive in later sessions. For a copy on your computer, choose **File → Download → Download .ipynb**.
+
+The notebook saves your cells and notes. Files your code creates in the temporary runtime, such as results CSVs and the trained LoRA adapter folder, need their own copy in Drive or a download before the session ends. [Colab FAQ](https://research.google.com/colaboratory/faq.html)
+
 ## Choose a runtime
 
 1. Open a notebook in [Google Colab](https://colab.research.google.com/) and connect. Start with **Runtime → Change runtime type → Hardware accelerator → None**.

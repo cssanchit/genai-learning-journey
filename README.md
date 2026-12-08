@@ -15,7 +15,7 @@ Build a Python notebook where a student can ask a question about a fictional cou
 
 If you can edit a Python string and run a notebook cell, you can start here. Use the default CPU runtime.
 
-1. Open the [starter notebook in Colab](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-starter.ipynb) and save a copy to your Drive. Run the first code cell using its play button.
+1. Open the [starter notebook in Colab](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-starter.ipynb) and choose **File → Save a copy in Drive**. In the new copy, run the first code cell using its play button. Do this once for each course notebook. Next time, reopen your saved copy from Drive.
 2. Look at the two outputs for `Lab-2 opens.`. Splitting at spaces gives two pieces. Counting words and punctuation separately gives five. Each piece is called a *token*.
 3. Replace the example sentence with one of your own and run the cell again. Try ten course-related sentences in total. Include two that mean the same thing but use different words. Keep the two token totals, one example pair and a sentence explaining a difference you noticed.
 
