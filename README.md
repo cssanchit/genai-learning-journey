@@ -6,7 +6,7 @@ Build a Python notebook where a student can ask a question about a fictional cou
 
 ## Start with Exercise 1
 
-How many pieces does a computer see in “Lab-2 opens.”? Try two ways of splitting the same sentence, then explain why they give different results. [Begin Exercise 1 — instructions and Colab code](ASSIGNMENTS.md#exercise-1--tokenization-and-embeddings)
+How many pieces does a computer see in “Lab-2 opens.”? Try two ways of splitting the same sentence, then explain why they give different results. [Open Exercise 1 in Colab](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/exercise-01.ipynb)
 
 ## What should it do?
 

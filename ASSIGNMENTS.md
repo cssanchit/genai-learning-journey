@@ -10,11 +10,11 @@ A suggested pace is 10–15 hours per week, but work at your own pace. Search fo
 
 ### Exercise 1 — Tokenization and embeddings
 
-1. Open [Exercise 1 in Colab](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/cpu-baselines.ipynb). Choose **File → Save a copy in Drive** and work in that copy on CPU. Run the first code cell using its play button.
+1. Open [Exercise 1 in Colab](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/exercise-01.ipynb). Choose **File → Save a copy in Drive** and work in that copy on CPU. Run the first code cell using its play button.
 2. For `Lab-2 opens.`, look for two pieces when splitting on spaces and five when separating punctuation. Each piece is a token.
 3. Replace the sentence and rerun the cell. Try ten course sentences, including two that mean the same thing in different words. Record the two totals, show the tokens for that pair and explain one difference.
 
-An embedding lookup assigns each token a learned vector of numbers. Could counting tokens alone tell you whether two sentences mean the same thing? Write your prediction, then continue to Exercise 2 in the same notebook. For later exercises, reopen your Drive copy or save a copy the first time you open a different notebook.
+An embedding lookup assigns each token a learned vector of numbers. Could counting tokens alone tell you whether two sentences mean the same thing? Write your prediction, then follow the Colab link under Exercise 2. For later exercises, reopen your Drive copy or save a copy the first time you open a different notebook.
 
 ### Exercise 2 — Attention and context
 
