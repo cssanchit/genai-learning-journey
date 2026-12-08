@@ -27,7 +27,11 @@ Suppose document D01 says “Lab A opens at 09:00 on weekdays.” These are two 
 2. **Build the assistant (milestones 5–6).** Write at least ten short policy documents and give each one an ID. Prepare 15 practice questions, including at least three the policies leave unanswered. For each question, compare the assistant’s answer and source with what you expected.
 3. **Test and improve it (milestones 7–8).** Try to produce an unsupported answer (**red teaming**). Add one safeguard and repeat the same questions (**blue teaming**). Then test on fresh questions. Count how often the assistant cites supporting evidence, guesses an answer or declines a question it could answer. Explain one failure.
 
-These eight milestones form the **two-month project**. For the optional **third month**, adapt a small model and test whether it improves on new examples or loses a skill it had before (milestones 9–12). Work at your own pace. Every milestone has a CPU option.
+**Two-month internship (8 milestones).** Finish with a notebook you can demonstrate on fresh questions. Show a supported answer, a question with missing evidence, and one failure you can explain. Compare your assistant with the original baseline on the same questions.
+
+**Three-month internship (12 milestones).** Continue with a small model adaptation study. Show one before-and-after comparison on held-out examples and rerun it from a clean notebook session using saved settings. On CPU you can use a small classifier. Language-model fine-tuning is an optional GPU extension.
+
+Plan roughly one milestone per week and adjust the pace as needed. Every milestone has a CPU option.
 
 **What to keep.** Keep your notebook, one measured result and a short explanation for each experiment. Sharing code or a journal is optional.
 
