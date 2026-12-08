@@ -1,0 +1,50 @@
+"""Validate result submissions; structure checks do not verify claims."""
+import argparse
+import json
+from pathlib import Path
+import sys
+
+
+def validate(data, week):
+    if not isinstance(data, dict):
+        return 'invalid: expected JSON object'
+    if type(data.get('week')) is not int or data['week'] != week:
+        return 'invalid: week does not match filename'
+    if data.get('status') not in ('in_progress', 'completed', 'blocked'):
+        return 'invalid: status must be in_progress, completed or blocked'
+    for field in ('experiment', 'intuition', 'reflection', 'evidence'):
+        if field in data and not isinstance(data[field], str):
+            return f'invalid: {field} must be text'
+    results = data.get('results', {})
+    if not isinstance(results, dict):
+        return 'invalid: results must be an object'
+    if any(not isinstance(k, str) or isinstance(v, bool) or not isinstance(v, (int, float, str)) for k, v in results.items()):
+        return 'invalid: result values must be numbers or strings'
+    return data['status'].replace('_', ' ')
+
+
+
+def parse_report(text, week):
+    try:
+        data = json.loads(text, parse_constant=lambda x: (_ for _ in ()).throw(ValueError('non-finite number')))
+        return validate(data, week), data
+    except (ValueError, TypeError):
+        return 'invalid: malformed JSON', None
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('--track', type=int, choices=(8, 12), default=8)
+    args = p.parse_args()
+    folder = Path(__file__).resolve().parent / 'submissions'
+    failed = False
+    for week in range(1, args.track + 1):
+        path = folder / f'week-{week:02}.json'
+        status = parse_report(path.read_text(encoding='utf-8'), week)[0] if path.is_file() else 'not started'
+        print(f'milestone {week:02}: {status}')
+        failed |= status.startswith('invalid')
+
+    return int(failed)
+
+if __name__ == '__main__':
+    sys.exit(main())

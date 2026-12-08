@@ -1,0 +1,4 @@
+[
+  {"id": "student-001", "repo": "github-user/student-001-training", "branch": "main", "expected_week": 1},
+  {"id": "student-002", "repo": "github-user/student-002-training", "branch": "main", "expected_week": 1}
+]

@@ -9,6 +9,6 @@ Each milestone gives you a small goal, an experiment and a question to build int
 - Read the [learning milestones](ASSIGNMENTS.md) and choose the next goal.
 - Work in Colab or on your own computer. Every milestone has a CPU route; GPU is optional. See the [compute guide](COMPUTE_GUIDE.md).
 - If you want a visible progress journal, create your own repository from this one and record observations as described in [your learning journal](SUBMISSIONS.md). Code submission is optional. You can keep your repository private or share it voluntarily.
-- Run `python check_progress.py` for a personal overview. GitHub Actions can check journal formatting after a push. An untouched milestone is simply not started.
+- Run `python check_progress.py` for a personal overview. The local checker can validate journal formatting; GitHub Actions is not configured yet. An untouched milestone is simply not started.
 
 Sharing a repository is optional. Public repositories are visible to everyone: keep credentials, personal information, restricted material and model weights out of them. The original worksheets remain outside this package; see [source mapping](SOURCE_MAP.md).
