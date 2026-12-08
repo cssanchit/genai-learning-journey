@@ -19,7 +19,7 @@ If you can edit a Python string and run a notebook cell, you can start here. Use
 2. Look at the two outputs for `Lab-2 opens.`. Splitting at spaces gives two pieces. Counting words and punctuation separately gives five. Each piece is called a *token*.
 3. Replace the example sentence with one of your own and run the cell again. Try ten course-related sentences in total. Include two that mean the same thing but use different words. Keep the two token totals, one example pair and a sentence explaining a difference you noticed.
 
-Next, read [Milestone 1](ASSIGNMENTS.md#milestone-1--tokenization-and-embeddings) for the interpretation question. For subsequent milestones, use the [CPU experiment notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/cpu-baselines.ipynb). Run its cells from the top through your current milestone. Change the sample inputs and record what happens.
+Next, read [Exercise 1](ASSIGNMENTS.md#exercise-1--tokenization-and-embeddings) for the interpretation question. For subsequent milestones, use the [CPU experiment notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/cpu-baselines.ipynb). Run its cells from the top through your current milestone. Change the sample inputs and record what happens.
 
 ## What should it do?
 
@@ -32,16 +32,16 @@ Suppose document D01 says “Lab A opens at 09:00 on weekdays.” These are two 
 
 ## What should I build and test?
 
-1. **Learn the basics (milestones 1–4).** Start in a blank Python notebook. Write ten course-related sentences and compare two ways of splitting them into tokens. Explain one difference. Then explore attention, language modeling and classification through small experiments.
-2. **Build the assistant (milestones 5–6).** Write at least ten short policy documents and give each one an ID. Prepare 15 practice questions, including at least three the policies leave unanswered. Open the [small LLM lab in Colab](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-llm.ipynb). Compare the model’s answer with simply quoting the same rule. Check each answer against the evidence.
-3. **Test and improve it (milestones 7–8).** Try to produce an unsupported answer (**red teaming**). Add one safeguard and repeat the same questions (**blue teaming**). Then test on fresh questions. Count how often the assistant cites supporting evidence, guesses an answer or declines a question it could answer. Explain one failure.
+1. **Milestone 1 — Learn the basics.** Continue with your starter notebook and explore attention, language modeling and classification through small experiments.
+2. **Milestone 2 — Build the assistant.** Write at least ten short policy documents and give each one an ID. Prepare 15 practice questions, including at least three the policies leave unanswered. Open the [small LLM lab in Colab](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-llm.ipynb). Compare the model’s answer with simply quoting the same rule. Check each answer against the evidence.
+3. **Milestone 3 — Test and improve it.** Try to produce an unsupported answer (**red teaming**). Add one safeguard and repeat the same questions (**blue teaming**). Then test on fresh questions. Count how often the assistant cites supporting evidence, guesses an answer or declines a question it could answer. Explain one failure.
 
-**Two-month internship (8 milestones).** Finish with a notebook you can demonstrate on fresh questions. Show a supported answer, a question with missing evidence, and one failure you can explain. Compare your assistant with the original baseline on the same questions.
+**Two-month internship.** Complete milestones 1–3. Finish with a notebook you can demonstrate on fresh questions. Show a supported answer, a question with missing evidence, and one failure you can explain. Compare your assistant with the original baseline on the same questions.
 
-**Three-month internship (12 milestones).** Continue with a small model adaptation study. Show one before-and-after comparison on held-out examples and rerun it from a clean notebook session using saved settings. Try fine-tuning FLAN-T5-small on CPU in the second half of the LLM lab. You give it examples of desired answers and train a small adapter to change how it responds. Compare answers to fresh questions before and after training.
+**Three-month internship.** Add milestone 4. Continue with a small model adaptation study. Show one before-and-after comparison on held-out examples and rerun it from a clean notebook session using saved settings. Try fine-tuning FLAN-T5-small on CPU in the second half of the LLM lab. You give it examples of desired answers and train a small adapter to change how it responds. Compare answers to fresh questions before and after training.
 
-Plan roughly one milestone per week and adjust the pace as needed. Every milestone has a CPU option.
+Plan roughly 2–3 weeks per milestone and adjust the pace as needed. Every milestone has a CPU option.
 
 **What to keep.** Keep your notebook, one measured result and a short explanation for each experiment. Sharing code or a journal is optional.
 
-[All 12 milestones with starting code](ASSIGNMENTS.md) · [CPU and Colab setup](COMPUTE_GUIDE.md) · [Optional journal for results and intuition](students/README.md)
+[Four milestones and their exercises](ASSIGNMENTS.md) · [CPU and Colab setup](COMPUTE_GUIDE.md) · [Optional journal for results and intuition](students/README.md)
