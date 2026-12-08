@@ -4,6 +4,8 @@ Build a Python notebook where a student can ask a question about a fictional cou
 
 Start with the [guided notebook in Colab](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-starter.ipynb). Run three short CPU examples, then change the inputs and compare your results.
 
+For runnable starting code for every milestone, open the [CPU baseline notebook for milestones 1–12](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/cpu-baselines.ipynb). Run it once, then expand the examples for your chosen track.
+
 ## What should it do?
 
 Suppose document D01 says “Lab A opens at 09:00 on weekdays.” These are two checks you can run on your assistant.
