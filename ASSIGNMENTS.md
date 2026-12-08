@@ -14,6 +14,8 @@ A suggested pace is 10–15 hours per week, but work at your own pace. Search fo
 2. For `Lab-2 opens.`, look for two pieces when splitting on spaces and five when separating punctuation. Each piece is a token.
 3. Replace the sentence and rerun the cell. Try ten course sentences, including two that mean the same thing in different words. Record the two totals, show the tokens for that pair and explain one difference.
 
+4. Continue to **Same sentence, five tokenizers** in the same notebook. Compare BERT, GPT-2 and FLAN-T5 tokenizers alongside your two rules on identical inputs. Record token counts, inspect one surprising split and explain what survives decoding under an eight-token budget. No GPU or model weights are needed.
+
 An embedding lookup assigns each token a learned vector of numbers. Could counting tokens alone tell you whether two sentences mean the same thing? Write your prediction, then follow the Colab link under Exercise 2. For later exercises, reopen your Drive copy or save a copy the first time you open a different notebook.
 
 ### Exercise 2 — Attention and context
