@@ -24,6 +24,8 @@ Explore self-attention with a small example and compare masked versus unmasked a
 
 Use a sequence of three tokens and keep queries, keys and values fixed. Apply the mask before the row softmax. Check that every row sums to one and compare the same row before and after masking.
 
+Finish Exercise 2 with **Trace one Transformer block** in the same notebook. Predict whether replacing “today” with “tomorrow” changes the scores at “opens”. Compare both mask settings, then explain which words could influence that position. Keep the two measurements and your explanation.
+
 ## Milestone 2 — Prediction, BERT and explanations (weeks 3–4)
 
 **Read and predict.** Read the abstract and Figure 1 of the [BERT paper](https://aclanthology.org/N19-1423/). A next-character model uses a prefix. BERT can use context on both sides of a missing word. A word attribution estimates how changing an input affects a particular score. Predict whether the time or the room name matters more in the toy BERT example.

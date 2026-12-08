@@ -21,7 +21,7 @@ Suppose document D01 says “Lab A opens at 09:00 on weekdays.” These are two 
 
 Follow one milestone roughly every two weeks. Each begins with a short reading and a prediction, followed by a notebook experiment.
 
-1. **Words and attention.** Compare token boundaries and attention masks.
+1. **Words and attention.** Trace a sentence through one Transformer block and test how the attention mask changes what a word can learn from its neighbors.
 2. **Prediction, BERT and explanations.** Train a tiny BERT and measure which word changes its prediction.
 3. **Build an LLM assistant.** Retrieve a course policy and generate an answer with FLAN-T5-small.
 4. **Evaluate and defend the assistant.** Test an assistant, add a safeguard and show how its answers changed. This finishes the two-month path.
