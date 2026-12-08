@@ -15,7 +15,7 @@ Use [the compute guide](COMPUTE_GUIDE.md) for setup, limits and saving work. **C
 | Week | CPU route accepted | Optional GPU route |
 |---|---|---|
 | 1–2 | Tokenization and toy attention on small inputs | Not needed |
-| 3 | Tiny character model: e.g. embedding 16, hidden 32, context 16/32, ≤1,000 short training sequences, ≤100 optimizer steps per configuration | Same experiment with a larger tiny model if desired |
+| 3 | Character-count language model, comparing contexts of 1 and 2 characters | Same experiment with a larger tiny model if desired |
 | 4 | Majority baseline vs TF-IDF + logistic regression on ≤1,000 training examples | Fine-tune a small pretrained encoder on the same split |
 | 5 | Keyword overlap vs TF-IDF cosine retrieval on ≥10 documents | Small embedding model if available |
 | 6–8 | FLAN-T5-small with retrieval; compare against quoting the passage | Same experiments on GPU |
@@ -44,13 +44,13 @@ Use a sequence of three tokens and keep queries, keys and values fixed. Apply th
 
 **Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/cpu-baselines.ipynb), run the prerequisite cells through **3 · Fit a character language model**, then replace the training text and compare both context lengths.
 
-Train a very small character-level language model on permitted text; use the CPU caps above. Compare two context lengths or model sizes using the same split and compute budget. Report validation losses, training time, configurations and sample observations. Explain the trade-off and whether falling training loss guarantees generalization.
+Fit the provided count-based character model on permitted text. It estimates next-character probabilities from observed counts. Compare two context lengths or model sizes using the same split and compute budget. Report validation losses, training time, configurations and sample observations. Explain the trade-off and whether falling training loss guarantees generalization.
 
-Split the source text before making sliding windows so overlapping passages cannot cross the split. Keep the tokenizer and validation text fixed. Record the number of training tokens in each run.
+Split the source text before making sliding windows so overlapping passages cannot cross the split. Keep the tokenizer and validation text fixed. Record the number of training tokens in each run. The starter uses a small character vocabulary: choose validation text containing only training characters, or update its alphabet to include all characters before fitting and evaluating.
 
 ## Milestone 4 — BERT and classification
 
-**Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-llm.ipynb), run the prerequisite cells through **Milestones 1 and 4: see inside a tiny BERT encoder**, then change the context around the masked word, then run the classifier comparison described below.
+**Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-llm.ipynb), run the prerequisite cells through **Milestones 1 and 4: see inside a tiny BERT encoder**, then change the context around the masked word, then run the classifier comparison in the CPU baseline notebook section **4 · Compare text classification against a majority rule**.
 
 
 Open the BERT section of the [small LLM lab](notebooks/faq-llm.ipynb). Run the install and BERT cells. Record the WordPieces for “training lab” and one unfamiliar word. Compare predictions for “the lab [MASK] at nine” and “the lab [MASK] at six.” Explain how right-hand context can change a masked prediction. Compare that with the causal mask from milestone 2. A pretrained BERT encoder can also feed a classification head. Use the following text baseline to understand what such a classifier would need to beat.
@@ -99,7 +99,7 @@ Can your assistant tell the difference between a fact it can cite and a question
 
 **Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-llm.ipynb), run the prerequisite cells through **8 · Compare on fresh questions**, then replace the demo questions with fresh cases and count supported answers.
 
-Evaluate the FAQ assistant on a held-out set distinct from development questions. Compare a baseline and your assistant using retrieval hit@3, citation correctness and abstention. Report numerator/denominator, results, runtime, limitations and a demo summary. Explain one failure and one change you would make. This is the final core milestone; continue to milestone 9 if you want to explore further.
+Evaluate the FAQ assistant on a held-out set distinct from development questions. Compare a baseline and your assistant using retrieval hit@3, citation correctness and abstention. The LLM notebook retrieves one document, so use the ranked list from milestone 5 to compute hit@3; inspect generated answers and cited passages manually. Report numerator/denominator, results, runtime, limitations and a demo summary. Explain one failure and one change you would make. This is the final core milestone; continue to milestone 9 if you want to explore further.
 
 Keep a simple baseline from milestones 5–6 (keyword retrieval followed by the top passage). Compare it with the assistant you refined in milestone 7. Freeze both before writing the evaluation questions. Write fresh paraphrases and unseen questions with known document IDs or an unanswerable label. Evaluate both systems on the same questions. Give counts alongside rates because one question can move a small-set score substantially.
 
@@ -117,7 +117,7 @@ Run the adapter section of the LLM notebook on CPU. Start with its four training
 
 ## Milestone 11 — Safety regression
 
-**Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-llm.ipynb), run the prerequisite cells through **11 · Compare regressions**, then add paired cases to the test set and inspect which behaviors change.
+**Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-llm.ipynb), run the prerequisite cells through **11 · Compare regressions**, then prepare your own paired cases before running either model, and inspect which behaviors change.
 
 **Red teaming after adaptation.** Look for a regression by evaluating the base and adapted models on identical benign and mild synthetic robustness cases. For the LLM on either device, include missing-evidence questions and ordinary answerable questions. Count unsupported answers and unnecessary refusals. **Blue teaming after adaptation.** Try one defense, rerun the paired cases and report how many errors it corrected and how many it introduced.
 
