@@ -1,4 +1,4 @@
-# Assignment: Build a training FAQ assistant
+# Building a Secure and Robust GenAI FAQ Assistant
 
 **Objective.** Build an assistant that answers questions using fictional training policies, cites the policy behind each answer, and says when the information is missing. Test it on new questions to find out when you can trust its answers.
 
