@@ -1,6 +1,6 @@
 # Colab and low-compute guide
 
-The learning milestones are designed for a standard CPU runtime. A GPU is optional for faster experiments and the full LoRA extension. Colab hardware and usage limits change, and access is not guaranteed; there is no fixed quota or guaranteed reset time. See the [official Colab FAQ](https://research.google.com/colaboratory/faq.html).
+The learning milestones are designed for a standard CPU runtime. The FLAN-T5-small lab uses CPU for both generation and a four-example LoRA training run. Allow several hundred MB for the initial public checkpoint download and start with one question at a time. Colab hardware and usage limits change, and access is not guaranteed; there is no fixed quota or guaranteed reset time. See the [official Colab FAQ](https://research.google.com/colaboratory/faq.html).
 
 ## Choose a runtime
 
