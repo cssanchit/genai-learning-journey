@@ -1,17 +1,22 @@
 # Building a Secure and Robust GenAI FAQ Assistant
 
-**Objective.** Build an assistant that answers questions using fictional training policies, cites the policy behind each answer, and says when the information is missing. Test it on new questions to find out when you can trust its answers.
+Build a Python notebook where a student can ask a question about a fictional course. Your assistant searches the course policies, answers from the relevant passage and gives its document ID. If the policies leave the question unanswered, the assistant says what information is missing.
 
-**Start here.** Open a blank Python notebook on your computer or in Colab. Write ten sentences about a fictional course. For milestone 1, compare splitting on spaces with counting punctuation as separate tokens. You can start on CPU with Python alone.
+## What should it do?
 
-## Tasks
+Suppose document D01 says “Lab A opens at 09:00 on weekdays.” These are two checks you can run on your assistant.
 
-1. **Milestones 1–4:** Explore tokenization, attention, language modeling and classification. Explain one difference you observe in your first experiment.
-2. **Milestones 5–8:** Write a small set of FAQ documents, build your assistant and compare its answers with a simple baseline. In Milestone 7, practise **red teaming** by looking for answers your documents cannot support. Then practise **blue teaming** by adding a safeguard and checking whether the assistant still answers ordinary questions. This completes the two-month path.
-3. **Milestones 9–12 (optional):** For the three-month path, adapt a small model, compare it with the original and run a **regression test**. Can you find a question the original handled well that the adapted model now gets wrong?
+| Student asks | Expected answer |
+|---|---|
+| What time does Lab A open on Monday? | 09:00, according to D01. |
+| What time does Lab A close on Monday? | The course policies do not specify a closing time. |
 
-Work at your own pace. Each milestone has a CPU option for a local notebook or Colab. [Milestone instructions](ASSIGNMENTS.md) · [Compute guide](COMPUTE_GUIDE.md)
+## What should I build and test?
 
-## What to record
+1. **Learn the basics (milestones 1–4).** Start in a blank Python notebook. Write ten course-related sentences and compare two ways of splitting them into tokens. Explain one difference. Then explore attention, language modeling and classification through small experiments.
+2. **Build the assistant (milestones 5–6).** Write at least ten short policy documents and give each one an ID. Prepare 15 practice questions, including at least three the policies leave unanswered. For each question, compare the assistant’s answer and source with what you expected.
+3. **Test and improve it (milestones 7–8).** Try to produce an unsupported answer (**red teaming**). Add one safeguard and repeat the same questions (**blue teaming**). Then test on fresh questions. Count how often the assistant cites supporting evidence, guesses an answer or declines a question it could answer. Explain one failure.
 
-For each experiment, write down what you tried, one result you measured and what you think explains it. You can save results and intuition in your own alias folder. Sharing is optional. [Student journals and example](students/README.md)
+These eight milestones form the **two-month project**. For the optional **third month**, adapt a small model and test whether it improves on new examples or loses a skill it had before (milestones 9–12). Work at your own pace. Every milestone has a CPU option.
+
+[Step-by-step assignments](ASSIGNMENTS.md) · [CPU and Colab setup](COMPUTE_GUIDE.md) · [Optional journal for results and intuition](students/README.md)
