@@ -1,6 +1,6 @@
 # Facilitator notes
 
-This is a voluntary, self-paced learning journey. The three-milestone two-month path and optional fourth milestone are suggested sequences; students can pause, spend longer on a concept or explore further. Encourage questions, experimentation and honest reflection. There is no required attendance tracking, grading, deadline, roster or central acceptance process.
+This is a voluntary, self-paced learning journey. The four-milestone two-month path and optional fifth and sixth milestones are suggested sequences; students can pause, spend longer on a concept or explore further. Encourage questions, experimentation and honest reflection. There is no required attendance tracking, grading, deadline, roster or central acceptance process.
 
 Each learner can create an independent repository and optionally save results in a journal. After saving a journal entry, `python check_progress.py` shows each exercise as not started, in progress, blocked or completed as reported by the learner. These labels are self-reported, not an assessment of understanding. Journal entries and code submission are optional; a learner may use private notes instead. Public repositories expose results to everyone.
 

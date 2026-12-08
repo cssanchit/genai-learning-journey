@@ -6,7 +6,7 @@ Create a folder such as `students/river` (replace river with your alias) in your
 
 Fields:
 
-- `week`: exercise number, 1–12, matching the filename. For example, exercise 5 is part of milestone 2 and uses `week-05.json` regardless of the calendar week.
+- `week`: exercise number, 1–12, matching the filename. For example, exercise 5 is part of milestone 3 and uses `week-05.json` regardless of the calendar week.
 - `status`: `in_progress`, `completed` or `blocked`. A blocker is an opportunity to note your next step, not a failure.
 - `experiment`: what you tried and any important setup.
 - `results`: a small object such as `{"baseline_accuracy": 0.65, "test_examples": 100}`. Numbers, strings and an empty object are accepted. If you haven't run the experiment yet, leave it empty; never invent results.

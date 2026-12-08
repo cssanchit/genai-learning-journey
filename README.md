@@ -19,16 +19,17 @@ Suppose document D01 says “Lab A opens at 09:00 on weekdays.” These are two 
 
 ## What should I build and test?
 
-1. **Milestone 1 — Learn the basics.** Explore tokenization, attention and BERT. Change a word around a blank and see whether BERT predicts a different answer.
-2. **Milestone 2 — Build the assistant.** Write at least ten short policy documents and give each one an ID. Prepare 15 practice questions, including at least three the policies leave unanswered. Open the [small LLM lab in Colab](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-llm.ipynb). Compare the model’s answer with simply quoting the same rule. Check each answer against the evidence.
-3. **Milestone 3 — Test and improve it.** Try to produce an unsupported answer (**red teaming**). Compare manual testing, PAIR and GCG conceptually. Add one safeguard and repeat the same questions (**blue teaming**). Then test on fresh questions. Count how often the assistant cites supporting evidence, guesses an answer or declines a question it could answer. Explain one failure.
+Follow one milestone roughly every two weeks. Each begins with a short reading and a prediction, followed by a notebook experiment.
 
-**Two-month internship.** Complete milestones 1–3. Finish with a notebook you can demonstrate on fresh questions. Show a supported answer, a question with missing evidence, and one failure you can explain. Compare your assistant with the original baseline on the same questions.
+1. **Words and attention.** Compare token boundaries and attention masks.
+2. **Prediction, BERT and explanations.** Train a tiny BERT and measure which word changes its prediction.
+3. **Build an LLM assistant.** Retrieve a course policy and generate an answer with FLAN-T5-small.
+4. **Evaluate and defend the assistant.** Test an assistant, add a safeguard and show how its answers changed. This finishes the two-month path.
+5. **Fine-tune with a small adapter.** Continue into month three by training LoRA on your own examples.
+6. **Check regressions and reproduce results.** Check for newly introduced errors and reproduce a result from the saved adapter.
 
-**Three-month internship.** Add milestone 4. Continue with a small model adaptation study. Show one before-and-after comparison on held-out examples and rerun it from a clean notebook session using saved settings. Try fine-tuning FLAN-T5-small on CPU in the second half of the LLM lab. You give it examples of desired answers and train a small adapter to change how it responds. Compare answers to fresh questions before and after training.
-
-Plan roughly 2–3 weeks per milestone and adjust the pace as needed. Every milestone has a CPU option.
+Read on CPU or disconnected. The LLM notebook can use a GPU for generation and adapter training when one is available. During a quota wait, use the reading and prediction at the start of your current milestone.
 
 **What to keep.** Keep your notebook, one measured result and a short explanation for each experiment. Sharing code or a journal is optional.
 
-[Four milestones and their exercises](ASSIGNMENTS.md) · [CPU and Colab setup](COMPUTE_GUIDE.md) · [Optional journal for results and intuition](students/README.md)
+[Six milestones and their exercises](ASSIGNMENTS.md) · [CPU and Colab setup](COMPUTE_GUIDE.md) · [Optional journal for results and intuition](students/README.md)

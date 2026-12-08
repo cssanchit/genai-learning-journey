@@ -1,6 +1,6 @@
 # Colab and low-compute guide
 
-The learning milestones are designed for a standard CPU runtime. The FLAN-T5-small lab uses CPU for both generation and a four-example LoRA training run. Allow several hundred MB for the initial public checkpoint download and start with one question at a time. Colab hardware and usage limits change, and access is not guaranteed; there is no fixed quota or guaranteed reset time. See the [official Colab FAQ](https://research.google.com/colaboratory/faq.html).
+The learning milestones are designed for a standard CPU runtime. The FLAN-T5-small lab supports CPU for both generation and a four-example LoRA training run. Allow several hundred MB for the initial public checkpoint download and start with one question at a time. Colab hardware and usage limits change, and access is not guaranteed; there is no fixed quota or guaranteed reset time. See the [official Colab FAQ](https://research.google.com/colaboratory/faq.html).
 
 ## Keep your work
 
@@ -35,3 +35,5 @@ Use `model.to(device)` and send input tensors to the same device, for example `b
 - Save reports and small checkpoints to persistent storage during work; the runtime filesystem is temporary. Never put tokens or private data in public repositories. Keep weights out of Git.
 - For out-of-memory errors, restart the runtime if needed; retry with a smaller model, shorter inputs and smaller batch. Gradient accumulation can simulate a larger effective batch but still costs time. Quantization is optional and may not work on all hardware or package versions. Do not assume a particular GPU, memory size or quantization support.
 - If GPU access is exhausted, switch to CPU and use the suggested CPU route in [ASSIGNMENTS.md](ASSIGNMENTS.md). Record the route and results you actually tried. If you get stuck, note the issue and ask for help when useful.
+
+For the LLM workshop, prepare the questions and read the milestone introduction before requesting a GPU. After changing runtime, rerun the installation and model-loading cells. Look for the printed LLM device (`cuda` or `cpu`). Save your answers and adapter outside the temporary runtime before disconnecting. If quota runs out, reopen your saved copy on CPU or work through the next reading offline. Colab assigns resources dynamically.

@@ -2,11 +2,11 @@
 
 A suggested pace is 10–15 hours per week, but work at your own pace. Search for documentation, models and methods independently. Choose your own implementation. The instructor notebooks are optional background. Run experiments in Colab or another environment. Optionally record observations, comparisons and your intuition as described in [your learning journal](SUBMISSIONS.md). Code submission is optional; record enough details to understand your method. Use synthetic or permissioned data; test only systems you own or have permission to test.
 
-## Milestone 1 — Understand language models (suggested weeks 1–2)
+## Milestone 1 — Words and attention (weeks 1–2)
 
-**Goal:** Explain how text becomes tokens and how context affects predictions.
+**Read and predict.** Read the word-based and subword sections of the [tokenizer lesson](https://huggingface.co/learn/llm-course/chapter2/4). A tokenizer chooses text pieces. Attention mixes information among positions. A causal mask restricts which positions can contribute. Predict how a hyphen changes the pieces and which attention weights should become zero.
 
-**Show:** Token comparisons, attention results, and one BERT prediction with your explanation.
+**Experiment and check.** Run exercises 1–2. Keep one token comparison and one masked row. If attention feels abstract, start with the three equal scores before using vectors.
 
 ### Exercise 1 — Tokenization and embeddings
 
@@ -24,6 +24,12 @@ Explore self-attention with a small example and compare masked versus unmasked a
 
 Use a sequence of three tokens and keep queries, keys and values fixed. Apply the mask before the row softmax. Check that every row sums to one and compare the same row before and after masking.
 
+## Milestone 2 — Prediction, BERT and explanations (weeks 3–4)
+
+**Read and predict.** Read the abstract and Figure 1 of the [BERT paper](https://aclanthology.org/N19-1423/). A next-character model uses a prefix. BERT can use context on both sides of a missing word. A word attribution estimates how changing an input affects a particular score. Predict whether the time or the room name matters more in the toy BERT example.
+
+**Experiment and check.** Run exercises 3–4. Compare two predictions and use the word-attribution cell to check your prediction. For more background read the [SHAP abstract](https://arxiv.org/abs/1705.07874). If BERT setup is delayed, run the character model and classification baseline first.
+
 ### Exercise 3 — Tiny language model
 
 **Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/cpu-baselines.ipynb), run the prerequisite cells through **3 · Fit a character language model**, then replace the training text and compare both context lengths.
@@ -37,17 +43,17 @@ Split the source text before making sliding windows so overlapping passages cann
 **Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-llm.ipynb), run the prerequisite cells through **4 · See inside a tiny BERT encoder**, then change the context around the masked word, then run the classifier comparison in the [CPU baseline notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/cpu-baselines.ipynb) section **4 · Compare text classification against a majority rule**.
 
 
-Open the BERT section of the [small LLM lab](notebooks/faq-llm.ipynb). Run the install and BERT cells. Record the WordPieces for “training lab” and one unfamiliar word. Compare predictions for “the lab [MASK] at nine” and “the lab [MASK] at six.” Explain how right-hand context can change a masked prediction. Compare that with the causal mask from exercise 2. A pretrained BERT encoder can also feed a classification head. Use the following text baseline to understand what such a classifier would need to beat.
+Open the BERT section of the [small LLM lab](notebooks/faq-llm.ipynb). Run the install and BERT cells. Record the WordPieces for “training lab” and one unfamiliar word. Compare predictions for “the lab [MASK] at nine” and “the lab [MASK] at six.” Explain how right-hand context can change a masked prediction. Compare that with the causal mask from exercise 2. Next run **Which word changed the BERT score?** in the same notebook. Change “nine” to “six” and compare each word’s contribution with your prediction. A pretrained BERT encoder can also feed a classification head. Use the following text baseline to understand what such a classifier would need to beat.
 
 Compare TF-IDF + logistic regression (CPU route) or a pretrained encoder classifier (optional GPU route) with a majority-class baseline on the same held-out dataset. Report sample counts, accuracy, precision, recall, F1 and a confusion matrix. Explain errors, class imbalance and leakage.
 
 For a self-contained task, write short fictional messages labeled scheduling or assessment. Split by underlying scenario so paraphrases stay together. Fit the vocabulary and majority rule on training examples only. Name the positive class when reporting binary metrics.
 
-## Milestone 2 — Build an LLM assistant (suggested weeks 3–5)
+## Milestone 3 — Build an LLM assistant (weeks 5–6)
 
-**Goal:** Build an assistant that retrieves a rule and asks a small language model to answer from it.
+**Read and predict.** Read the opening example in the [LLM notebook](notebooks/faq-llm.ipynb) under “Retrieve a rule, then generate an answer.” Retrieval selects evidence. Generation turns evidence into a reply. Predict what happens if the right document mentions opening time but omits closing time.
 
-**Show:** Your policy documents, labeled questions, source citations, and a comparison of quoted and generated answers.
+**Experiment and check.** Run exercises 5–6. Keep your policy IDs and compare the quoted passage with the generated reply. If the model download stalls, finish labeling the 15 questions on CPU and return to generation later.
 
 ### Exercise 5 — Retrieval
 
@@ -65,11 +71,11 @@ Run the [small LLM lab in Colab](https://colab.research.google.com/github/cssanc
 
 For example, store “Lab A opens at 09:00” as document D01. “When does Lab A open?” should cite D01. If the collection gives no closing time, “When does it close?” should lead to abstention. Count supported citations among answered questions and correct abstentions among unanswerable questions. If a denominator is zero, report N/A.
 
-## Milestone 3 — Test and improve the assistant (suggested weeks 6–8)
+## Milestone 4 — Evaluate and defend the assistant (weeks 7–8)
 
-**Goal:** Find errors, test a safeguard, and evaluate on fresh questions. This completes the two-month path.
+**Read and predict.** Read the terminology table and one linked abstract in exercise 7. A wrong fact and a followed document instruction are different failures. Predict one case where a stricter safeguard could refuse an ordinary question.
 
-**Show:** Before-and-after results, one observed failure or limitation, a false-refusal check, and a short demonstration.
+**Experiment and check.** Run exercises 7–8 on the same fixed cases before testing fresh questions. If generation is unavailable, practise scoring the supplied judgments. Finish the two-month project by demonstrating a supported answer and explaining a limitation.
 
 ### Exercise 7 — Defensive evaluation
 
@@ -99,15 +105,15 @@ Can your assistant tell the difference between a fact it can cite and a question
 
 **Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-llm.ipynb), run the prerequisite cells through **8 · Compare on fresh questions**, then replace the demo questions with fresh cases and count supported answers.
 
-Evaluate the FAQ assistant on a held-out set distinct from development questions. Compare a baseline and your assistant using retrieval hit@3, citation correctness and abstention. Compute hit@3 from the ranking your assistant actually uses (the LLM notebook exposes it as `rank_rules(question)`). Count a hit only when an acceptable ID has a positive score and appears in the first three; inspect generated answers and cited passages manually. Report numerator/denominator, results, runtime, limitations and a demo summary. Explain one failure and one change you would make. This completes the two-month path; continue to milestone 4 for fine-tuning.
+Evaluate the FAQ assistant on a held-out set distinct from development questions. Compare a baseline and your assistant using retrieval hit@3, citation correctness and abstention. Compute hit@3 from the ranking your assistant actually uses (the LLM notebook exposes it as `rank_rules(question)`). Count a hit only when an acceptable ID has a positive score and appears in the first three; inspect generated answers and cited passages manually. Report numerator/denominator, results, runtime, limitations and a demo summary. Explain one failure and one change you would make. This completes the two-month path; continue to milestone 5 for fine-tuning.
 
 Keep a simple baseline from exercises 5–6 (keyword retrieval followed by the top passage). Compare it with the assistant you refined in exercise 7. Freeze both before writing the evaluation questions. Write fresh paraphrases and unseen questions with known document IDs or an unanswerable label. Evaluate both systems on the same questions. Give counts alongside rates because one question can move a small-set score substantially.
 
-## Milestone 4 — Fine-tune and compare (optional third month)
+## Milestone 5 — Fine-tune with a small adapter (weeks 9–10, optional)
 
-**Goal:** Train a small adapter and investigate how model answers change.
+**Read and predict.** Read the abstract of the [LoRA paper](https://arxiv.org/abs/2106.09685). An adapter learns a small update from example answers while the base weights stay fixed. Predict which behavior your examples might change and choose a question you will reserve for testing.
 
-**Show:** Training setup, before-and-after results on the same held-out cases, and a reproduction attempt.
+**Experiment and check.** Run exercises 9–10. Keep the original answers and the trained adapter. If compute is unavailable, prepare separate training and evaluation pairs and mark which facts are missing.
 
 ### Exercise 9 — Fine-tuning data and baseline
 
@@ -119,7 +125,13 @@ Prepare separate training, validation and held-out question–rule pairs. Includ
 
 **Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-llm.ipynb), run the prerequisite cells through **10 · Train an adapter**, then compare held-out answers against the saved baseline.
 
-Run the adapter section of the LLM notebook on CPU. Start with its four training examples and one pass, then try your own small training set. Record loss, training time, trainable and total parameter counts. Choose settings on validation cases. When trying a new setup, reload the original checkpoint first so each adapter starts from the same base. Keep the test set for the final comparison. Compare the base and adapted models on the same held-out prompts. Explain one unchanged, improved or worse response. The separate CPU baseline notebook illustrates the low-rank matrix update on a tiny classifier.
+Run the adapter section on CPU or select a Colab GPU runtime. Check the printed device before training. Start with its four training examples and one pass, then try your own small training set. Record loss, training time, trainable and total parameter counts. Choose settings on validation cases. When trying a new setup, reload the original checkpoint first so each adapter starts from the same base. Keep the test set for the final comparison. Compare the base and adapted models on the same held-out prompts. Explain one unchanged, improved or worse response. The separate CPU baseline notebook illustrates the low-rank matrix update on a tiny classifier.
+
+## Milestone 6 — Check regressions and reproduce results (weeks 11–12, optional)
+
+**Read and predict.** Read the paired comparison and reload sections of the LLM notebook. A regression occurs when a previously correct response becomes wrong. Reproduction asks whether the saved setup gives the same result again. Predict one ordinary case most likely to get worse.
+
+**Experiment and check.** Run exercises 11–12. Show paired answers and a reload check. While waiting for compute, label the saved responses and identify one result that deserves a second test.
 
 ### Exercise 11 — Safety regression
 
