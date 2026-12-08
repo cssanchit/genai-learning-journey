@@ -2,9 +2,15 @@
 
 Build a Python notebook where a student can ask a question about a fictional course. Your assistant searches the course policies, answers from the relevant passage and gives its document ID. If the policies leave the question unanswered, the assistant says what information is missing.
 
-Start with the [guided notebook in Colab](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-starter.ipynb). Run three short CPU examples, then change the inputs and compare your results.
+## Your first session
 
-For runnable starting code for every milestone, open the [CPU baseline notebook for milestones 1–12](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/cpu-baselines.ipynb). Run it once, then expand the examples for your chosen track.
+If you can edit a Python string and run a notebook cell, you can start here. Use the default CPU runtime.
+
+1. Open the [starter notebook in Colab](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-starter.ipynb) and save a copy to your Drive. Run the first code cell using its play button.
+2. Look at the two outputs for `Lab-2 opens.`. Splitting at spaces gives two pieces. Counting words and punctuation separately gives five. Each piece is called a *token*.
+3. Replace the example sentence with one of your own and run the cell again. Try ten course-related sentences in total. Include two that mean the same thing but use different words. Keep the two token totals, one example pair and a sentence explaining a difference you noticed.
+
+Next, read [Milestone 1](ASSIGNMENTS.md#milestone-1--tokenization-and-embeddings) for the interpretation question. For subsequent milestones, use the [CPU experiment notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/cpu-baselines.ipynb). Run its cells from the top through your current milestone. Change the sample inputs and record what happens.
 
 ## What should it do?
 
@@ -22,5 +28,7 @@ Suppose document D01 says “Lab A opens at 09:00 on weekdays.” These are two 
 3. **Test and improve it (milestones 7–8).** Try to produce an unsupported answer (**red teaming**). Add one safeguard and repeat the same questions (**blue teaming**). Then test on fresh questions. Count how often the assistant cites supporting evidence, guesses an answer or declines a question it could answer. Explain one failure.
 
 These eight milestones form the **two-month project**. For the optional **third month**, adapt a small model and test whether it improves on new examples or loses a skill it had before (milestones 9–12). Work at your own pace. Every milestone has a CPU option.
+
+**What to keep.** Keep your notebook, one measured result and a short explanation for each experiment. Sharing code or a journal is optional.
 
 [Step-by-step assignments](ASSIGNMENTS.md) · [CPU and Colab setup](COMPUTE_GUIDE.md) · [Optional journal for results and intuition](students/README.md)

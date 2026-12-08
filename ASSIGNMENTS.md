@@ -2,6 +2,12 @@
 
 A suggested pace is 10–15 hours per week, but work at your own pace. Search for documentation, models and methods independently. Choose your own implementation. The instructor notebooks are optional background. Run experiments in Colab or another environment. Optionally record observations, comparisons and your intuition as described in [your learning journal](SUBMISSIONS.md). Code submission is optional; record enough details to understand your method. Use synthetic or permissioned data; test only systems you own or have permission to test.
 
+## How to use these instructions
+
+Start with [the first session in the README](README.md#your-first-session). For each milestone, run the matching example, change one input or setting, then write down what changed and why you think it happened. A *baseline* is the starting method you compare against. *Held-out* questions are saved for testing after you finish making changes. To *abstain* means to say the documents contain too little information to answer.
+
+Use the milestone headings to find your task. Milestones 1–4 are practice experiments. For 5–8, keep using the same policy documents so each change improves or tests the same assistant. The table below is a reference for choosing how much computing power to use.
+
 ## Compute plan and accepted routes
 
 Use [the compute guide](COMPUTE_GUIDE.md) for setup, limits and saving work. **CPU routes below support the same learning goals**; GPU routes are optional. Record a theoretical plan as in progress and describe any blocker honestly. Results from different routes are not directly comparable unless the experimental setup is the same. Use tiny datasets and models; time and memory depend on the runtime. Week 10's CPU route is a small adapter-learning demonstration, not LLM LoRA.
