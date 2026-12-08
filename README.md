@@ -2,6 +2,8 @@
 
 Build a Python notebook where a student can ask a question about a fictional course. Your assistant searches the course policies, answers from the relevant passage and gives its document ID. If the policies leave the question unanswered, the assistant says what information is missing.
 
+Start with the [guided notebook in Colab](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-starter.ipynb). Run three short CPU examples, then change the inputs and compare your results.
+
 ## What should it do?
 
 Suppose document D01 says “Lab A opens at 09:00 on weekdays.” These are two checks you can run on your assistant.
