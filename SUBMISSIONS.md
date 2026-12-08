@@ -2,7 +2,7 @@
 
 A journal makes it easier to see how your understanding changes. Write in Hindi or English, in your own words. You can use notes anywhere; the JSON format below is only needed for the optional automatic progress overview. Code and notebooks do not need to be submitted.
 
-Copy [submission-template.json](submission-template.json) to `submissions/week-01.json`, changing the number for each milestone. Your repository belongs to you; commit and push when you want to save or share progress. You can work through milestones at your own pace or revisit one later.
+Create a folder named `submissions` in your own repository. Copy [submission-template.json](submission-template.json) to `submissions/week-01.json`, changing the number for each milestone. Your repository belongs to you; commit and push when you want to save or share progress. You can work through milestones at your own pace or revisit one later.
 
 Fields:
 

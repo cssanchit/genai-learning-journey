@@ -1,6 +1,6 @@
 # Worksheet mapping
 
-The notebooks are in the parent folder; they are not included in this package. Review their licenses and external dataset/model terms before publishing them.
+These filenames identify the instructor’s original worksheets. Students can use the public experiment briefs independently. Review their licenses and external dataset/model terms before publishing them.
 
 | Worksheet | Assignment use |
 |---|---|
