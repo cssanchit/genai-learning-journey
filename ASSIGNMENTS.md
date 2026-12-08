@@ -2,28 +2,6 @@
 
 A suggested pace is 10–15 hours per week, but work at your own pace. Search for documentation, models and methods independently. Choose your own implementation. The instructor notebooks are optional background. Run experiments in Colab or another environment. Optionally record observations, comparisons and your intuition as described in [your learning journal](SUBMISSIONS.md). Code submission is optional; record enough details to understand your method. Use synthetic or permissioned data; test only systems you own or have permission to test.
 
-## How to use these instructions
-
-Start with [the first session in the README](README.md#your-first-session). For each milestone, run the matching example, change one input or setting, then write down what changed and why you think it happened. A *baseline* is the starting method you compare against. *Held-out* questions are saved for testing after you finish making changes. To *abstain* means to say the documents contain too little information to answer.
-
-The four milestones group twelve smaller exercises. Use the same policy documents in exercises 5–8 so each change improves or tests the same assistant. The table below is a reference for choosing how much computing power to use.
-
-## Computing options by exercise
-
-Use [the compute guide](COMPUTE_GUIDE.md) for setup, limits and saving work. **CPU routes below support the same learning goals**; GPU routes are optional. Record a theoretical plan as in progress and describe any blocker honestly. Results from different routes are not directly comparable unless the experimental setup is the same. Use tiny datasets and models; time and memory depend on the runtime. The LLM lab includes a short CPU LoRA run. The numeric classifier notebook offers an additional illustration.
-
-| Exercise | CPU route | Optional GPU route |
-|---|---|---|
-| 1–2 | Tokenization and toy attention on small inputs | Not needed |
-| 3 | Character-count language model, comparing contexts of 1 and 2 characters | Same experiment with a larger tiny model if desired |
-| 4 | Majority baseline vs TF-IDF + logistic regression on ≤1,000 training examples | Fine-tune a small pretrained encoder on the same split |
-| 5 | Keyword overlap vs TF-IDF cosine retrieval on ≥10 documents | Small embedding model if available |
-| 6–8 | FLAN-T5-small with retrieval; compare against quoting the passage | Same experiments on GPU |
-| 9 | Record the pretrained LLM’s outputs on reserved cases | Establish a small instruction-model baseline |
-| 10 | Train the LLM lab’s rank-2 adapter on CPU | LoRA fine-tune a small language model if resources permit |
-| 11 | Compare the base and adapted LLM on identical cases, including false refusals | Evaluate base and adapted language models and over-refusal |
-| 12 | Reproduce the CPU route actually used and compare its baseline and adaptation | Reproduce the GPU route actually used |
-
 ## Milestone 1 — Understand language models (suggested weeks 1–2)
 
 **Goal:** Explain how text becomes tokens and how context affects predictions.
@@ -32,15 +10,15 @@ Use [the compute guide](COMPUTE_GUIDE.md) for setup, limits and saving work. **C
 
 ### Exercise 1 — Tokenization and embeddings
 
-**Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-starter.ipynb), run the prerequisite cells through **1. Token boundaries**, then replace the example with your ten sentences.
+1. Open [Exercise 1 in Colab](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/cpu-baselines.ipynb). Choose **File → Save a copy in Drive** and work in that copy on CPU. Run the first code cell using its play button.
+2. For `Lab-2 opens.`, look for two pieces when splitting on spaces and five when separating punctuation. Each piece is a token.
+3. Replace the sentence and rerun the cell. Try ten course sentences, including two that mean the same thing in different words. Record the two totals, show the tokens for that pair and explain one difference.
 
-Compare two tokenizers on at least 10 sentences including unusual words, mixed case and punctuation. How does token count change and why? Record each tokenizer and its total token count. List the tokens for one paraphrase pair. Explain what an embedding lookup adds after tokenization and why your token counts alone cannot establish semantic similarity.
-
-
+An embedding lookup assigns each token a learned vector of numbers. Could counting tokens alone tell you whether two sentences mean the same thing? Write your prediction, then continue to Exercise 2 in the same notebook. For later exercises, reopen your Drive copy or save a copy the first time you open a different notebook.
 
 ### Exercise 2 — Attention and context
 
-**Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/cpu-baselines.ipynb), run the prerequisite cells through **1–2 · Tokens and attention**, then change one token vector and compare the masked and unmasked weights.
+**Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/cpu-baselines.ipynb), run the prerequisite cells through **2 · Attention and context**, then change one token vector and compare the masked and unmasked weights.
 
 Explore self-attention with a small example and compare masked versus unmasked attention. Report sequence length, attention row sums and the maximum attention weight assigned to a future token under a causal mask. Explain why masking matters and what attention weights can and cannot tell us.
 
@@ -158,3 +136,19 @@ Pair each perturbed input with its clean version and retain the expected label. 
 Rerun held-out evaluations from a clean setup where possible. Compare the base/adapted models you actually ran and the retrieval baseline/assistant. Report differences, compute used, failures to reproduce and a short demo summary. Explain what you would trust the system to do and what you would not.
 
 Reload the saved models and split IDs. Run the exercises 8 and 10 evaluations with their original settings. Record each original and repeated score side by side and investigate one difference, or explain why identical results were expected.
+
+## Computing options by exercise
+
+Use [the compute guide](COMPUTE_GUIDE.md) for setup, limits and saving work. **CPU routes below support the same learning goals**; GPU routes are optional. Record a theoretical plan as in progress and describe any blocker honestly. Results from different routes are not directly comparable unless the experimental setup is the same. Use tiny datasets and models; time and memory depend on the runtime. The LLM lab includes a short CPU LoRA run. The numeric classifier notebook offers an additional illustration.
+
+| Exercise | CPU route | Optional GPU route |
+|---|---|---|
+| 1–2 | Tokenization and toy attention on small inputs | Not needed |
+| 3 | Character-count language model, comparing contexts of 1 and 2 characters | Same experiment with a larger tiny model if desired |
+| 4 | Majority baseline vs TF-IDF + logistic regression on ≤1,000 training examples | Fine-tune a small pretrained encoder on the same split |
+| 5 | Keyword overlap vs TF-IDF cosine retrieval on ≥10 documents | Small embedding model if available |
+| 6–8 | FLAN-T5-small with retrieval; compare against quoting the passage | Same experiments on GPU |
+| 9 | Record the pretrained LLM’s outputs on reserved cases | Establish a small instruction-model baseline |
+| 10 | Train the LLM lab’s rank-2 adapter on CPU | LoRA fine-tune a small language model if resources permit |
+| 11 | Compare the base and adapted LLM on identical cases, including false refusals | Evaluate base and adapted language models and over-refusal |
+| 12 | Reproduce the CPU route actually used and compare its baseline and adaptation | Reproduce the GPU route actually used |
