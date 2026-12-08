@@ -50,7 +50,7 @@ def main():
         for week in range(1, args.track + 1):
             path = folder / f'week-{week:02}.json'
             status = parse_report(path.read_text(encoding='utf-8'), week)[0] if path.is_file() else 'not started'
-            print(f'milestone {week:02}: {status}')
+            print(f'exercise {week:02}: {status}')
             failed |= status.startswith('invalid')
     return int(failed)
 

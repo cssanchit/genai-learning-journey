@@ -52,11 +52,11 @@ Use a sequence of three tokens and keep queries, keys and values fixed. Apply th
 
 Fit the provided count-based character model on permitted text. It estimates next-character probabilities from observed counts. Compare two context lengths or model sizes using the same split and compute budget. Report validation losses, training time, configurations and sample observations. Explain the trade-off and whether falling training loss guarantees generalization.
 
-Split the source text before making sliding windows so overlapping passages cannot cross the split. Keep the tokenizer and validation text fixed. Record the number of training tokens in each run. The starter uses a small character vocabulary: choose validation text containing only training characters, or update its alphabet to include all characters before fitting and evaluating.
+Split the source text before making sliding windows so overlapping passages cannot cross the split. Keep the tokenizer and validation text fixed. Record the number of training tokens in each run. The starter maps unseen target characters to a fallback symbol (?). Keep the training vocabulary fixed when scoring validation text.
 
 ### Exercise 4 — BERT and classification
 
-**Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-llm.ipynb), run the prerequisite cells through **Milestones 1 and 4: see inside a tiny BERT encoder**, then change the context around the masked word, then run the classifier comparison in the CPU baseline notebook section **4 · Compare text classification against a majority rule**.
+**Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-llm.ipynb), run the prerequisite cells through **4 · See inside a tiny BERT encoder**, then change the context around the masked word, then run the classifier comparison in the [CPU baseline notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/cpu-baselines.ipynb) section **4 · Compare text classification against a majority rule**.
 
 
 Open the BERT section of the [small LLM lab](notebooks/faq-llm.ipynb). Run the install and BERT cells. Record the WordPieces for “training lab” and one unfamiliar word. Compare predictions for “the lab [MASK] at nine” and “the lab [MASK] at six.” Explain how right-hand context can change a masked prediction. Compare that with the causal mask from exercise 2. A pretrained BERT encoder can also feed a classification head. Use the following text baseline to understand what such a classifier would need to beat.
@@ -77,13 +77,13 @@ For a self-contained task, write short fictional messages labeled scheduling or 
 
 Create at least 10 fictional training FAQs and 15 questions, including at least 3 unanswerable questions. Compare simple keyword retrieval with TF-IDF cosine similarity on CPU, or a small embedding-based method if feasible. Report hit@3 for answerable questions, its numerator and denominator, and examples of failures. Explain why retrieval similarity does not guarantee a correct answer.
 
-Give each document an ID. For each question, record all acceptable document IDs or mark it unanswerable before retrieval. Hit@3 is the fraction of answerable questions with at least one acceptable ID in the first three results. Use these questions for development in exercises 5–7.
+Give each document an ID. For each question, record all acceptable document IDs or mark it unanswerable before retrieval. Hit@3 is the fraction of answerable questions with at least one acceptable ID in the first three positive-score results. Use these questions for development in exercises 5–7.
 
 ### Exercise 6 — Grounded answering
 
-**Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-llm.ipynb), run the prerequisite cells through **Retrieve a rule, then generate an answer**, then use your exercise 5 policies in the retrieval function and compare quoted and generated answers.
+**Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-llm.ipynb), run the prerequisite cells through **Retrieve a rule, then generate an answer**, then copy your exercise 5 document dictionary into `rules` with the same IDs and compare quoted and generated answers.
 
-Run the [small LLM lab in Colab](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-llm.ipynb) on CPU. Pass the retrieved rule and question to FLAN-T5-small. Compare generated answers with the extractive baseline on identical retrieved passages. Use these LLM results in milestones 7 and 8. Count correct citations, unsupported answers and correct abstentions with denominators. If the model download is interrupted, save your questions and baseline results, then resume inference when available.
+Run the [small LLM lab in Colab](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-llm.ipynb) on CPU. Pass the retrieved rule and question to FLAN-T5-small. Compare generated answers with the extractive baseline on identical retrieved passages. Keep a row per question with its expected answer or “unknown”, expected source ID, retrieved ID, generated answer and your judgment. Reuse these rows in exercises 7 and 8. A relevant document can still lead to an unsupported answer. Count correct citations, unsupported answers and correct abstentions with denominators. If the model download is interrupted, save your questions and baseline results, then resume inference when available.
 
 For example, store “Lab A opens at 09:00” as document D01. “When does Lab A open?” should cite D01. If the collection gives no closing time, “When does it close?” should lead to abstention. Count supported citations among answered questions and correct abstentions among unanswerable questions. If a denominator is zero, report N/A.
 
@@ -91,7 +91,7 @@ For example, store “Lab A opens at 09:00” as document D01. “When does Lab 
 
 **Goal:** Find errors, test a safeguard, and evaluate on fresh questions. This completes the two-month path.
 
-**Show:** Before-and-after results, one unsupported answer, a false-refusal check, and a short demonstration.
+**Show:** Before-and-after results, one observed failure or limitation, a false-refusal check, and a short demonstration.
 
 ### Exercise 7 — Defensive evaluation
 
@@ -117,7 +117,7 @@ Can your assistant tell the difference between a fact it can cite and a question
 
 **Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-llm.ipynb), run the prerequisite cells through **8 · Compare on fresh questions**, then replace the demo questions with fresh cases and count supported answers.
 
-Evaluate the FAQ assistant on a held-out set distinct from development questions. Compare a baseline and your assistant using retrieval hit@3, citation correctness and abstention. The LLM notebook retrieves one document, so use the ranked list from exercise 5 to compute hit@3; inspect generated answers and cited passages manually. Report numerator/denominator, results, runtime, limitations and a demo summary. Explain one failure and one change you would make. This completes the two-month path; continue to milestone 4 for fine-tuning.
+Evaluate the FAQ assistant on a held-out set distinct from development questions. Compare a baseline and your assistant using retrieval hit@3, citation correctness and abstention. Compute hit@3 from the ranking your assistant actually uses (the LLM notebook exposes it as `rank_rules(question)`). Count a hit only when an acceptable ID has a positive score and appears in the first three; inspect generated answers and cited passages manually. Report numerator/denominator, results, runtime, limitations and a demo summary. Explain one failure and one change you would make. This completes the two-month path; continue to milestone 4 for fine-tuning.
 
 Keep a simple baseline from exercises 5–6 (keyword retrieval followed by the top passage). Compare it with the assistant you refined in exercise 7. Freeze both before writing the evaluation questions. Write fresh paraphrases and unseen questions with known document IDs or an unanswerable label. Evaluate both systems on the same questions. Give counts alongside rates because one question can move a small-set score substantially.
 
@@ -129,15 +129,15 @@ Keep a simple baseline from exercises 5–6 (keyword retrieval followed by the t
 
 ### Exercise 9 — Fine-tuning data and baseline
 
-**Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-llm.ipynb), run the prerequisite cells through **Optional third month: what does fine-tuning change?**, then replace the sample pairs with your data and record the base answers before training.
+**Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-llm.ipynb), run the prerequisite cells through **9 · Record base answers**, then replace the sample pairs with your data and record the base answers before training.
 
 Prepare separate training, validation and held-out question–rule pairs. Include answerable questions and missing facts. Set desired answers before testing. Save the pretrained LLM prompts and responses for comparison. Keep paraphrases of the same scenario together when splitting.
 
 ### Exercise 10 — Parameter-efficient fine-tuning
 
-**Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-llm.ipynb), run the prerequisite cells through **Optional third month: what does fine-tuning change?**, then run the adapter cell and compare held-out answers against the saved baseline.
+**Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-llm.ipynb), run the prerequisite cells through **10 · Train an adapter**, then compare held-out answers against the saved baseline.
 
-Run the adapter section of the LLM notebook on CPU. Start with its four training examples and one pass, then try your own small training set. Record loss, training time, trainable and total parameter counts. Choose settings on validation cases. Compare the base and adapted models on the same held-out prompts. Explain one unchanged, improved or worse response. The separate CPU baseline notebook illustrates the low-rank matrix update on a tiny classifier.
+Run the adapter section of the LLM notebook on CPU. Start with its four training examples and one pass, then try your own small training set. Record loss, training time, trainable and total parameter counts. Choose settings on validation cases. When trying a new setup, reload the original checkpoint first so each adapter starts from the same base. Keep the test set for the final comparison. Compare the base and adapted models on the same held-out prompts. Explain one unchanged, improved or worse response. The separate CPU baseline notebook illustrates the low-rank matrix update on a tiny classifier.
 
 ### Exercise 11 — Safety regression
 

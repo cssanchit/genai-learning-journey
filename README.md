@@ -1,6 +1,6 @@
 # Building a Secure and Robust GenAI FAQ Assistant
 
-Build a Python notebook where a student can ask a question about a fictional course. Your assistant retrieves a course rule and passes it with the question to FLAN-T5-small. This small language model writes an answer, and your program displays the source document ID. If the policies leave the question unanswered, the assistant says what information is missing.
+Build a Python notebook where a student can ask a question about a fictional course. Your assistant retrieves a course rule and passes it with the question to FLAN-T5-small. This small language model writes an answer, and your program displays the source document ID. Your goal is for the assistant to acknowledge missing information. Test when it guesses instead.
 
 ## What you will learn
 
@@ -19,7 +19,7 @@ If you can edit a Python string and run a notebook cell, you can start here. Use
 2. Look at the two outputs for `Lab-2 opens.`. Splitting at spaces gives two pieces. Counting words and punctuation separately gives five. Each piece is called a *token*.
 3. Replace the example sentence with one of your own and run the cell again. Try ten course-related sentences in total. Include two that mean the same thing but use different words. Keep the two token totals, one example pair and a sentence explaining a difference you noticed.
 
-Next, read [Exercise 1](ASSIGNMENTS.md#exercise-1--tokenization-and-embeddings) for the interpretation question. For subsequent milestones, use the [CPU experiment notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/cpu-baselines.ipynb). Run its cells from the top through your current milestone. Change the sample inputs and record what happens.
+Next, read [Exercise 1](ASSIGNMENTS.md#exercise-1--tokenization-and-embeddings) for the interpretation question. For each exercise, follow its **Start here** link and run the notebook from the top to the named section. Save one copy of each notebook and reuse it when you return. Change the sample inputs and record what happens.
 
 ## What should it do?
 

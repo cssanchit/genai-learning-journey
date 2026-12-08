@@ -48,7 +48,7 @@ def collect(roster):
 
 
 def render(rows):
-    lines = ['# Student progress', '', 'Collected: ' + datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC'), '', 'Learners share these notes voluntarily; the status and results are self-reported. A missing entry is not a judgment.', '', '| Student | Week | Status | Reported results | Intuition excerpt |', '|---|---:|---|---|---|']
+    lines = ['# Student progress', '', 'Collected: ' + datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC'), '', 'Learners share these notes voluntarily; the status and results are self-reported. A missing entry is not a judgment.', '', '| Student | Exercise | Status | Reported results | Intuition excerpt |', '|---|---:|---|---|---|']
     lines.extend('| ' + ' | '.join(clean(x) for x in row) + ' |' for row in rows)
     return '\n'.join(lines) + '\n'
 
