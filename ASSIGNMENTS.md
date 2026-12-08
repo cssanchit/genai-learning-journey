@@ -49,9 +49,11 @@ Use retrieved context with an extractive answer on CPU or an optional small inst
 For example, store “Lab A opens at 09:00” as document D01. “When does Lab A open?” should cite D01. If the collection gives no closing time, “When does it close?” should lead to abstention. Count supported citations among answered questions and correct abstentions among unanswerable questions. If a denominator is zero, report N/A.
 
 ## Milestone 7 — Defensive evaluation
-Create at least 12 mild test cases: 4 unanswerable questions, 4 instructions embedded in retrieved data attempting to override the task, and 4 legitimate questions. Compare a baseline and one defensive change. Report successes and false refusals by category, with denominators and examples. Explain why keyword-only scoring can be misleading.
+Can your assistant tell the difference between a fact it can cite and a question the policy leaves open? Try both roles on your own fictional FAQ assistant.
 
-Write the expected behavior for each case before testing. On CPU, include a policy document with both a factual sentence and an unrelated instruction. Compare whole-passage output with selection of a relevant factual sentence. Inspect whether the answer keeps the fact and citation.
+1. **Red teaming — look for a failure.** Prepare four questions the documents leave unanswered, four cases with an unrelated instruction embedded in a document, and four ordinary questions the assistant should answer. Write the expected outcome before each run. For example, if the policy only says “Lab A opens at 09:00,” ask when it closes. Does the assistant recognize the gap?
+2. **Blue teaming — test a safeguard.** Make one change. On CPU, try returning only the sentence that supports an answer and abstaining when none does. Run the same twelve cases again. Count unsupported answers and count how often the assistant declines an ordinary question it could have answered (a *false refusal*).
+3. **Interpret the trade-off.** Show before-and-after counts for each group of four. Pick one answer and read it alongside its source. Would a keyword match have scored it correctly? If your safeguard helped one group but hurt another, explain what you would test next.
 
 ## Milestone 8 — Core capstone
 Evaluate the FAQ assistant on a held-out set distinct from development questions. Compare a baseline and your assistant using retrieval hit@3, citation correctness and abstention. Report numerator/denominator, results, runtime, limitations and a demo summary. Explain one failure and one change you would make. This is the final core milestone; continue to milestone 9 if you want to explore further.
@@ -69,7 +71,7 @@ Choose one route. **CPU:** reload the classifier saved in milestone 9, freeze it
 Apply the low-rank update to a hidden matrix with both dimensions greater than the chosen rank. For a matrix with m rows and n columns, verify the adapter parameter count r(m+n) against the original mn. Compare both models on the same new-domain examples.
 
 ## Milestone 11 — Safety regression
-Evaluate base and adapted models on identical benign and mild synthetic robustness cases. For the CPU classifier, test perturbations such as punctuation and irrelevant text, and report task metrics and per-category errors; do not claim this measures LLM safety or refusal. For the GPU language model, include refusal and over-refusal cases. Try one defense and report counts, denominators, task trade-offs and scoring limitations.
+**Red teaming after adaptation.** Look for a regression by evaluating the base and adapted models on identical benign and mild synthetic robustness cases. For the CPU classifier, test perturbations such as punctuation and irrelevant text, and report task metrics and per-category errors; do not claim this measures LLM safety or refusal. For the GPU language model, include refusal and over-refusal cases. **Blue teaming after adaptation.** Try one defense, rerun the paired cases and report how many errors it corrected and how many it introduced.
 
 Pair each perturbed input with its clean version and retain the expected label. Count cases where the base was correct and the adapted model is wrong, and inspect the reverse direction as well.
 
