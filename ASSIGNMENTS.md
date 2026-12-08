@@ -2,6 +2,8 @@
 
 A suggested pace is 10–15 hours per week, but work at your own pace. Search for documentation, models and methods independently. Choose your own implementation. The instructor notebooks are optional background. Run experiments in Colab or another environment. Optionally record observations, comparisons and your intuition as described in [your learning journal](SUBMISSIONS.md). Code submission is optional; record enough details to understand your method. Use synthetic or permissioned data; test only systems you own or have permission to test.
 
+**If Python is new to you:** In each notebook, run the example as supplied first. Make a small prediction, edit one input, and compare the two outputs. For tokenization, edit the sentence. For retrieval, edit the question. For model safety, read a reply beside the course rule and label it yourself. Keep one observation in your own words. As you gain confidence, expand to the full set of cases. Before the advanced adapter lab, practise editing a list of examples and rerunning cells in order.
+
 ## Milestone 1 — Words and attention (weeks 1–2)
 
 **Read and predict.** Read the word-based and subword sections of the [tokenizer lesson](https://huggingface.co/learn/llm-course/chapter2/4). A tokenizer chooses text pieces. Attention mixes information among positions. A causal mask restricts which positions can contribute. Predict how a hyphen changes the pieces and which attention weights should become zero.

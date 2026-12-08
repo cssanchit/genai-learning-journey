@@ -8,6 +8,8 @@ Build a Python notebook where a student can ask a question about a fictional cou
 
 How many pieces does a computer see in “Lab-2 opens.”? Try two ways of splitting the same sentence, then explain why they give different results. [Open Exercise 1 in Colab](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/exercise-01.ipynb)
 
+**New to Python?** For your first session, run the example, remove one punctuation mark, and explain which count changed. You can write your observation in Hindi or English. Return to the longer comparison once you can explain that first result.
+
 ## What should it do?
 
 Suppose document D01 says “Lab A opens at 09:00 on weekdays.” These are two checks you can run on your assistant.
