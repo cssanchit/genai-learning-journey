@@ -44,4 +44,4 @@ Plan roughly one milestone per week and adjust the pace as needed. Every milesto
 
 **What to keep.** Keep your notebook, one measured result and a short explanation for each experiment. Sharing code or a journal is optional.
 
-[Step-by-step assignments](ASSIGNMENTS.md) · [CPU and Colab setup](COMPUTE_GUIDE.md) · [Optional journal for results and intuition](students/README.md)
+[All 12 milestones with starting code](ASSIGNMENTS.md) · [CPU and Colab setup](COMPUTE_GUIDE.md) · [Optional journal for results and intuition](students/README.md)
