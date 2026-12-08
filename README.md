@@ -12,4 +12,4 @@ Work at your own pace. Each milestone has a CPU option for a local notebook or C
 
 ## What to record
 
-For each experiment, write down what you tried, one result you measured and what you think explains it. Sharing your results or code is optional. [Learning journal](SUBMISSIONS.md)
+For each experiment, write down what you tried, one result you measured and what you think explains it. You can save results and intuition in your own alias folder. Sharing is optional. [Student journals and example](students/README.md)

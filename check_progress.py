@@ -36,14 +36,22 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('--track', type=int, choices=(8, 12), default=8)
     args = p.parse_args()
-    folder = Path(__file__).resolve().parent / 'submissions'
+    root = Path(__file__).resolve().parent
+    students = root / 'students'
+    folders = sorted(p for p in students.iterdir() if p.is_dir()) if students.is_dir() else []
+    legacy = root / 'submissions'
+    if legacy.is_dir():
+        folders.append(legacy)
+    if not folders:
+        print('No journal entries yet.')
     failed = False
-    for week in range(1, args.track + 1):
-        path = folder / f'week-{week:02}.json'
-        status = parse_report(path.read_text(encoding='utf-8'), week)[0] if path.is_file() else 'not started'
-        print(f'milestone {week:02}: {status}')
-        failed |= status.startswith('invalid')
-
+    for folder in folders:
+        print(folder.relative_to(root))
+        for week in range(1, args.track + 1):
+            path = folder / f'week-{week:02}.json'
+            status = parse_report(path.read_text(encoding='utf-8'), week)[0] if path.is_file() else 'not started'
+            print(f'milestone {week:02}: {status}')
+            failed |= status.startswith('invalid')
     return int(failed)
 
 if __name__ == '__main__':
