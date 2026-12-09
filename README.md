@@ -1,6 +1,10 @@
-# Building a Secure and Robust GenAI FAQ Assistant
+# LLM Internship: How Language Models Work, Fail, and Improve
 
-Build a Python notebook where a student can ask a question about a fictional course. Your assistant retrieves a course rule and passes it with the question to FLAN-T5-small. This small language model writes an answer, and your program displays the source document ID. Your goal is for the assistant to acknowledge missing information. Test when it guesses instead.
+A language model reads a rule that says a lab **opens at 9 AM**. Someone asks when it **closes**, and the model confidently gives a time. Where did that answer come from? How would you test a fix? In this internship, you will investigate questions like these with a small language model you can run on CPU.
+
+**In the first two months**, you will compare how tokenizers split English, Hindi and Hinglish, trace how attention carries information through a Transformer, and use BERT to see how one word changes a prediction. Your FAQ assistant becomes a working experiment in **LLM safety**: give it evidence, inspect its answer, then use red teaming and blue teaming to find failures and measure whether a safeguard helps.
+
+**In the optional third month**, you will fine-tune the model using LoRA and ask the original and adapted models the same fresh questions. By the end, you should be able to show what changed, explain a failure in your own words, and use results to support your judgment about when to trust an answer.
 
 <a id="your-first-session"></a>
 
