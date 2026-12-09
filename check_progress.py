@@ -8,8 +8,9 @@ import sys
 def validate(data, week):
     if not isinstance(data, dict):
         return 'invalid: expected JSON object'
-    if type(data.get('week')) is not int or data['week'] != week:
-        return 'invalid: week does not match filename'
+    number = data.get('exercise', data.get('week'))
+    if type(number) is not int or number != week:
+        return 'invalid: exercise does not match filename'
     if data.get('status') not in ('in_progress', 'completed', 'blocked'):
         return 'invalid: status must be in_progress, completed or blocked'
     for field in ('experiment', 'intuition', 'reflection', 'evidence'):
@@ -34,7 +35,7 @@ def parse_report(text, week):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('--track', type=int, choices=(8, 12), default=8)
+    p.add_argument('--track', type=int, choices=(8, 12), default=12)
     args = p.parse_args()
     root = Path(__file__).resolve().parent
     students = root / 'students'
@@ -48,7 +49,9 @@ def main():
     for folder in folders:
         print(folder.relative_to(root))
         for week in range(1, args.track + 1):
-            path = folder / f'week-{week:02}.json'
+            path = folder / f'exercise-{week:02}.json'
+            if not path.exists():
+                path = folder / f'week-{week:02}.json'
             status = parse_report(path.read_text(encoding='utf-8'), week)[0] if path.is_file() else 'not started'
             print(f'exercise {week:02}: {status}')
             failed |= status.startswith('invalid')

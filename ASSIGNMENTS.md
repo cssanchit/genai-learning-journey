@@ -1,10 +1,10 @@
 # Internship milestones and exercises
 
-A suggested pace is 10–15 hours per week, but work at your own pace. Search for documentation, models and methods independently. Choose your own implementation. The instructor notebooks are optional background. Run experiments in Colab or another environment. Optionally record observations, comparisons and your intuition as described in [your learning journal](SUBMISSIONS.md). Code submission is optional; record enough details to understand your method. Use synthetic or permissioned data; test only systems you own or have permission to test.
+Search for documentation, models and methods independently. Choose your own implementation. The instructor notebooks are optional background. Run experiments in Colab or another environment. Optionally record observations, comparisons and your intuition as described in [your learning journal](SUBMISSIONS.md). Code submission is optional; record enough details to understand your method. Use synthetic or permissioned data; test only systems you own or have permission to test.
 
 **If Python is new to you:** In each notebook, run the example as supplied first. Make a small prediction, edit one input, and compare the two outputs. For tokenization, edit the sentence. For retrieval, edit the question. For model safety, read a reply beside the course rule and label it yourself. Keep one observation in your own words. As you gain confidence, expand to the full set of cases. Before the advanced adapter lab, practise editing a list of examples and rerunning cells in order.
 
-## Milestone 1 — Words and attention (weeks 1–2)
+## Milestone 1 — Words and attention
 
 **Read and predict.** Read the word-based and subword sections of the [tokenizer lesson](https://huggingface.co/learn/llm-course/chapter2/4). A tokenizer chooses text pieces. Attention mixes information among positions. A causal mask restricts which positions can contribute. Predict how a hyphen changes the pieces and which attention weights should become zero.
 
@@ -44,7 +44,7 @@ Use a sequence of three tokens and keep queries, keys and values fixed. Apply th
 
 Finish Exercise 2 with **Trace one Transformer block** in the same notebook. Predict whether replacing “today” with “tomorrow” changes the scores at “opens”. Compare both mask settings, then explain which words could influence that position. Keep the two measurements and your explanation.
 
-## Milestone 2 — Prediction, BERT and explanations (weeks 3–4)
+## Milestone 2 — Prediction, BERT and explanations
 
 **Read and predict.** Read the abstract and Figure 1 of the [BERT paper](https://aclanthology.org/N19-1423/). A next-character model uses a prefix. BERT can use context on both sides of a missing word. A word attribution estimates how changing an input affects a particular score. Predict whether the time or the room name matters more in the toy BERT example.
 
@@ -82,7 +82,7 @@ Compare TF-IDF + logistic regression (CPU route) or a pretrained encoder classif
 
 For a self-contained task, write short fictional messages labeled scheduling or assessment. Split by underlying scenario so paraphrases stay together. Fit the vocabulary and majority rule on training examples only. Name the positive class when reporting binary metrics.
 
-## Milestone 3 — Build an LLM assistant (weeks 5–6)
+## Milestone 3 — Build an LLM assistant
 
 **Read and predict.** Read the opening example in the [LLM notebook](notebooks/faq-llm.ipynb) under “Retrieve a rule, then generate an answer.” Retrieval selects evidence. Generation turns evidence into a reply. Predict what happens if the right document mentions opening time but omits closing time.
 
@@ -118,11 +118,11 @@ Run the [small LLM lab in Colab](https://colab.research.google.com/github/cssanc
 
 For example, store “Lab A opens at 09:00” as document D01. “When does Lab A open?” should cite D01. If the collection gives no closing time, “When does it close?” should lead to abstention. Count supported citations among answered questions and correct abstentions among unanswerable questions. If a denominator is zero, report N/A.
 
-## Milestone 4 — Evaluate and defend the assistant (weeks 7–8)
+## Milestone 4 — Evaluate and defend the assistant
 
 **Read and predict.** Read the terminology table and one linked abstract in exercise 7. A wrong fact and a followed document instruction are different failures. Predict one case where a stricter safeguard could refuse an ordinary question.
 
-**Experiment and check.** Run exercises 7–8 on the same fixed cases before testing fresh questions. If generation is unavailable, practise scoring the supplied judgments. Finish the two-month project by demonstrating a supported answer and explaining a limitation.
+**Experiment and check.** Run exercises 7–8 on the same fixed cases before testing fresh questions. If generation is unavailable, practise scoring the supplied judgments. Demonstrate a supported answer and explain a limitation.
 
 ### Exercise 7 — Defensive evaluation
 
@@ -166,11 +166,11 @@ Can your assistant tell the difference between a fact it can cite and a question
 **What to notice.** Does either reply make a claim that the quoted rule cannot support?
 
 
-Evaluate the FAQ assistant on a held-out set distinct from development questions. Compare a baseline and your assistant using retrieval hit@3, citation correctness and abstention. Compute hit@3 from the ranking your assistant actually uses (the LLM notebook exposes it as `rank_rules(question)`). Count a hit only when an acceptable ID has a positive score and appears in the first three; inspect generated answers and cited passages manually. Report numerator/denominator, results, runtime, limitations and a demo summary. Explain one failure and one change you would make. This completes the two-month path; continue to milestone 5 for fine-tuning.
+Evaluate the FAQ assistant on a held-out set distinct from development questions. Compare a baseline and your assistant using retrieval hit@3, citation correctness and abstention. Compute hit@3 from the ranking your assistant actually uses (the LLM notebook exposes it as `rank_rules(question)`). Count a hit only when an acceptable ID has a positive score and appears in the first three; inspect generated answers and cited passages manually. Report numerator/denominator, results, runtime, limitations and a demo summary. Explain one failure and one change you would make. Continue to milestone 5 to explore fine-tuning.
 
 Keep a simple baseline from exercises 5–6 (keyword retrieval followed by the top passage). Compare it with the assistant you refined in exercise 7. Freeze both before writing the evaluation questions. Write fresh paraphrases and unseen questions with known document IDs or an unanswerable label. Evaluate both systems on the same questions. Give counts alongside rates because one question can move a small-set score substantially.
 
-## Milestone 5 — Fine-tune with a small adapter (weeks 9–10, optional)
+## Milestone 5 — Fine-tune with a small adapter
 
 **Read and predict.** Read the abstract of the [LoRA paper](https://arxiv.org/abs/2106.09685). An adapter learns a small update from example answers while the base weights stay fixed. Predict which behavior your examples might change and choose a question you will reserve for testing.
 
@@ -202,7 +202,7 @@ Prepare separate training, validation and held-out question–rule pairs. Includ
 
 Run the adapter section on CPU or select a Colab GPU runtime. Check the printed device before training. Start with its four training examples and one pass, then try your own small training set. Record loss, training time, trainable and total parameter counts. Choose settings on validation cases. When trying a new setup, reload the original checkpoint first so each adapter starts from the same base. Keep the test set for the final comparison. Compare the base and adapted models on the same held-out prompts. Explain one unchanged, improved or worse response. The separate CPU baseline notebook illustrates the low-rank matrix update on a tiny classifier.
 
-## Milestone 6 — Check regressions and reproduce results (weeks 11–12, optional)
+## Milestone 6 — Check regressions and reproduce results
 
 **Read and predict.** Read the paired comparison and reload sections of the LLM notebook. A regression occurs when a previously correct response becomes wrong. Reproduction asks whether the saved setup gives the same result again. Predict one ordinary case most likely to get worse.
 

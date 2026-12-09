@@ -18,9 +18,10 @@ def collect(roster):
     rows = []
     for student in roster:
         name, repo, branch = student['id'], student['repo'], student.get('branch', 'main')
-        week = student['expected_week']
+        week = student.get('last_exercise', student.get('expected_week'))
+        prefix = 'exercise' if 'last_exercise' in student else 'week'
         if not isinstance(name, str) or not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', repo) or not isinstance(branch, str) or not branch or type(week) is not int or not 1 <= week <= 12:
-            raise ValueError('Invalid roster entry: use id, owner/repo, branch, expected_week (1–12)')
+            raise ValueError('Invalid roster entry: use id, owner/repo, branch, last_exercise (1–12)')
         journal = 'submissions'
         if 'alias' in student:
             alias = student['alias']
@@ -28,7 +29,7 @@ def collect(roster):
                 raise ValueError('Use letters, digits, underscores or hyphens for alias')
             journal = f'students/{alias}'
         for n in range(1, week + 1):
-            url = f'https://raw.githubusercontent.com/{repo}/{quote(branch, safe="")}/{journal}/week-{n:02}.json'
+            url = f'https://raw.githubusercontent.com/{repo}/{quote(branch, safe="")}/{journal}/{prefix}-{n:02}.json'
             data = None
             try:
                 with urlopen(Request(url, headers={'User-Agent': 'training-results-collector'}), timeout=15) as response:

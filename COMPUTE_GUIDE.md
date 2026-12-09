@@ -12,7 +12,7 @@ The notebook saves your cells and notes. Files your code creates in the temporar
 
 1. Open a notebook in [Google Colab](https://colab.research.google.com/) and connect. Start with **Runtime → Change runtime type → Hardware accelerator → None**.
 2. When you are ready for a GPU experiment, use **Runtime → Change runtime type → Hardware accelerator → GPU**, save and reconnect. Menu labels and hardware choices can change. Changing runtime can discard unsaved files and in-memory state; save your notebook and results first.
-3. Run the check below. A selected GPU does not guarantee that PyTorch can use it. If it prints `cpu`, use the CPU option in the weekly plan and record that choice.
+3. Run the check below. A selected GPU does not guarantee that PyTorch can use it. If it prints `cpu`, use the CPU option in the exercise instructions and record that choice.
 
 ```python
 import torch
