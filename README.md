@@ -14,7 +14,7 @@ How many pieces does a computer see in “Lab-2 opens.”? Try two ways of split
 
 **New to Python?** For your first session, run the example, remove one punctuation mark, and explain which count changed. You can write your observation in Hindi or English. Return to the longer comparison once you can explain that first result.
 
-Each exercise has a **First try** and a **What to notice** question. Run the original example first, try the small change, and explain the result in Hindi or English before moving to the full experiment.
+Each exercise links to a selected video or reading and gives you a question to take into the notebook. Each also has a **First try** and a **What to notice** question. Run the original example first, try the small change, and explain the result in Hindi or English before moving to the full experiment.
 
 ## What should it do?
 

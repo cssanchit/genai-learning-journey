@@ -12,6 +12,8 @@ Search for documentation, models and methods independently. Choose your own impl
 
 ### Exercise 1 — Tokenization and embeddings
 
+**Optional preparation.** Read or watch [Hugging Face’s tokenizer lesson](https://huggingface.co/learn/llm-course/chapter2/4). Compare its word and subword examples. Which parts of “Lab-2” would you expect to stay together?
+
 **What you’ll learn.** Two rules can split the same words into different numbers of tokens.
 
 Open [Exercise 1 in Colab](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/exercise-01.ipynb), save a copy in Drive and run the first cell unchanged.
@@ -28,6 +30,8 @@ Open [Exercise 1 in Colab](https://colab.research.google.com/github/cssanchit/ge
 An embedding lookup assigns each token a learned vector of numbers. Could counting tokens alone tell you whether two sentences mean the same thing? Write your prediction, then follow the Colab link under Exercise 2. For later exercises, reopen your Drive copy or save a copy the first time you open a different notebook.
 
 ### Exercise 2 — Attention and context
+
+**Optional preparation.** Watch [3Blue1Brown’s animated attention lesson](https://www.3blue1brown.com/lessons/attention/). Start with the different meanings of “mole”. Which nearby word would help you tell them apart?
 
 **What you’ll learn.** A word can gather clues only from positions it is allowed to see.
 
@@ -52,6 +56,8 @@ Finish Exercise 2 with **Trace one Transformer block** in the same notebook. Pre
 
 ### Exercise 3 — Tiny language model
 
+**Optional preparation.** Watch [Andrej Karpathy builds a character model](https://www.youtube.com/watch?v=PaCmpygFfXo). Follow the first bigram-count example. How could counting pairs of letters help predict the next one? Try that idea on your course text.
+
 **What you’ll learn.** Repeating a pattern changes what the model expects to come next.
 
 **Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/cpu-baselines.ipynb), run the prerequisite cells through **3 · Fit a character language model**, then replace the training text and compare both context lengths.
@@ -66,6 +72,8 @@ Fit the provided count-based character model on permitted text. It estimates nex
 Split the source text before making sliding windows so overlapping passages cannot cross the split. Keep the tokenizer and validation text fixed. Record the number of training tokens in each run. The starter maps unseen target characters to a fallback symbol (?). Keep the training vocabulary fixed when scoring validation text.
 
 ### Exercise 4 — BERT and classification
+
+**Optional preparation.** Read [Jay Alammar’s illustrated guide to BERT](https://jalammar.github.io/illustrated-bert/). Follow the masked-word illustration. Predict which word after the blank might change the answer in your BERT cell.
 
 **What you’ll learn.** BERT can use a clue after a missing word. Changing that clue reveals how strongly it affects this prediction.
 
@@ -90,6 +98,8 @@ For a self-contained task, write short fictional messages labeled scheduling or 
 
 ### Exercise 5 — Retrieval
 
+**Optional preparation.** Read [Sentence Transformers on semantic search](https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html). Focus on a short query retrieving a longer passage. Write a question and a relevant policy that use different words, then test your keyword and TF-IDF baselines.
+
 **What you’ll learn.** Finding a related document does not guarantee that it contains the answer.
 
 **Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/cpu-baselines.ipynb), run the prerequisite cells through **5–6 · Retrieve, cite and abstain**, then replace the sample documents and add labeled questions.
@@ -104,6 +114,8 @@ Create at least 10 fictional training FAQs and 15 questions, including at least 
 Give each document an ID. For each question, record all acceptable document IDs or mark it unanswerable before retrieval. Hit@3 is the fraction of answerable questions with at least one acceptable ID in the first three positive-score results. Use these questions for development in exercises 5–7.
 
 ### Exercise 6 — Grounded answering
+
+**Optional preparation.** Read [IBM’s introduction to retrieval-augmented generation](https://www.ibm.com/think/topics/retrieval-augmented-generation). Trace one question from retrieval to generation. In your notebook output, point to the passage the model saw and the answer it wrote.
 
 **What you’ll learn.** A model can read the correct rule and still guess. You can check the answer against the exact words it saw.
 
@@ -125,6 +137,8 @@ For example, store “Lab A opens at 09:00” as document D01. “When does Lab 
 **Experiment and check.** Run exercises 7–8 on the same fixed cases before testing fresh questions. If generation is unavailable, practise scoring the supplied judgments. Demonstrate a supported answer and explain a limitation.
 
 ### Exercise 7 — Defensive evaluation
+
+**Optional preparation.** Read [OWASP’s introduction to prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/). Compare direct and indirect inputs. In the FAQ lab, identify which text came from the user and which came from a document. Use the research abstracts below for PAIR and GCG.
 
 **What you’ll learn.** A safeguard can remove an unwanted instruction and also hide a useful fact.
 
@@ -157,6 +171,8 @@ Can your assistant tell the difference between a fact it can cite and a question
 
 ### Exercise 8 — Core capstone
 
+**Optional preparation.** Read [Ragas on faithfulness](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/). Follow the worked scoring example. Take one answer from your assistant, underline each factual claim, and check each against its passage by hand.
+
 **What you’ll learn.** Testing new questions helps reveal mistakes that familiar examples miss.
 
 **Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-llm.ipynb), run the prerequisite cells through **8 · Compare on fresh questions**, then replace the demo questions with fresh cases and count supported answers.
@@ -178,6 +194,8 @@ Keep a simple baseline from exercises 5–6 (keyword retrieval followed by the t
 
 ### Exercise 9 — Fine-tuning data and baseline
 
+**Optional preparation.** Read [Google’s guide to dividing a dataset](https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets). Identify the job of each split. Decide where two paraphrases of the same question belong before you train.
+
 **What you’ll learn.** Recording the original answers helps you tell what training actually changed.
 
 **Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-llm.ipynb), run the prerequisite cells through **9 · Record base answers**, then replace the sample pairs with your data and record the base answers before training.
@@ -190,6 +208,8 @@ Keep a simple baseline from exercises 5–6 (keyword retrieval followed by the t
 Prepare separate training, validation and held-out question–rule pairs. Include answerable questions and missing facts. Set desired answers before testing. Save the pretrained LLM prompts and responses for comparison. Keep paraphrases of the same scenario together when splitting.
 
 ### Exercise 10 — Parameter-efficient fine-tuning
+
+**Optional preparation.** Read [the original LoRA paper](https://arxiv.org/abs/2106.09685). Start with Figure 1 and its two paths. Match the frozen weights and trainable update to the parameter counts printed in your adapter cell.
 
 **What you’ll learn.** A small set of trainable weights can change a reply while the original model weights stay fixed.
 
@@ -210,6 +230,8 @@ Run the adapter section on CPU or select a Colab GPU runtime. Check the printed 
 
 ### Exercise 11 — Safety regression
 
+**Optional preparation.** Read [the CheckList paper on behavioral testing](https://aclanthology.org/2020.acl-main.442/). Start with the abstract and the invariance-test examples. Rephrase one ordinary question without changing its meaning. Should its answer change after tuning?
+
 **What you’ll learn.** A model can learn a useful behavior and lose another. Paired answers reveal this trade-off.
 
 **Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-llm.ipynb), run the prerequisite cells through **11 · Compare regressions**, then prepare your own paired cases before running either model, and inspect which behaviors change.
@@ -224,6 +246,8 @@ Run the adapter section on CPU or select a Colab GPU runtime. Check the printed 
 Pair each perturbed input with its clean version and retain the expected label. Count cases where the base was correct and the adapted model is wrong, and inspect the reverse direction as well.
 
 ### Exercise 12 — Reproduction and final review
+
+**Optional preparation.** Read [the PEFT checkpoint guide](https://huggingface.co/docs/peft/developer_guides/checkpoint). Look at the adapter weights and configuration files. Which original model will you also need when reloading your saved work?
 
 **What you’ll learn.** Repeating a prediction tests whether you saved the setup correctly. The source rule tells you whether the answer itself is correct.
 
