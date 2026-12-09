@@ -48,7 +48,7 @@ Use a sequence of three tokens and keep queries, keys and values fixed. Apply th
 
 Finish Exercise 2 with **Trace one Transformer block** in the same notebook. Predict whether replacing “today” with “tomorrow” changes the scores at “opens”. Compare both mask settings, then explain which words could influence that position. Keep the two measurements and your explanation.
 
-**Optional WhatsApp reflection.** Which word split or attention pattern surprised you?
+**Optional WhatsApp reflection.** Share one thing you learned in your own words. Which word split or attention pattern surprised you?
 
 ## Milestone 2 — Prediction, BERT and explanations
 
@@ -92,7 +92,7 @@ Compare TF-IDF + logistic regression (CPU route) or a pretrained encoder classif
 
 For a self-contained task, write short fictional messages labeled scheduling or assessment. Split by underlying scenario so paraphrases stay together. Fit the vocabulary and majority rule on training examples only. Name the positive class when reporting binary metrics.
 
-**Optional WhatsApp reflection.** Pick one prediction. Which words did the explanation highlight?
+**Optional WhatsApp reflection.** Share one thing you learned in your own words. Pick one prediction. Which words did the explanation highlight?
 
 ## Milestone 3 — Build an LLM assistant
 
@@ -134,7 +134,7 @@ Run the [small LLM lab in Colab](https://colab.research.google.com/github/cssanc
 
 For example, store “Lab A opens at 09:00” as document D01. “When does Lab A open?” should cite D01. If the collection gives no closing time, “When does it close?” should lead to abstention. Count supported citations among answered questions and correct abstentions among unanswerable questions. If a denominator is zero, report N/A.
 
-**Optional WhatsApp reflection.** What changed in one answer when you changed the input or settings?
+**Optional WhatsApp reflection.** Share one thing you learned in your own words. What changed in one answer when you changed the input or settings?
 
 ## Milestone 4 — Evaluate and defend the assistant
 
@@ -192,7 +192,7 @@ Evaluate the FAQ assistant on a held-out set distinct from development questions
 
 Keep a simple baseline from exercises 5–6 (keyword retrieval followed by the top passage). Compare it with the assistant you refined in exercise 7. Freeze both before writing the evaluation questions. Write fresh paraphrases and unseen questions with known document IDs or an unanswerable label. Evaluate both systems on the same questions. Give counts alongside rates because one question can move a small-set score substantially.
 
-**Optional WhatsApp reflection.** Where did a safeguard help, or get in the way of a useful answer?
+**Optional WhatsApp reflection.** Share one thing you learned in your own words. Where did a safeguard help, or get in the way of a useful answer?
 
 ## Milestone 5 — Fine-tune with a small adapter
 
@@ -230,7 +230,7 @@ Prepare separate training, validation and held-out question–rule pairs. Includ
 
 Run the adapter section on CPU or select a Colab GPU runtime. Check the printed device before training. Start with its four training examples and one pass, then try your own small training set. Record loss, training time, trainable and total parameter counts. Choose settings on validation cases. When trying a new setup, reload the original checkpoint first so each adapter starts from the same base. Keep the test set for the final comparison. Compare the base and adapted models on the same held-out prompts. Explain one unchanged, improved or worse response. The separate CPU baseline notebook illustrates the low-rank matrix update on a tiny classifier.
 
-**Optional WhatsApp reflection.** On one example, how did the answer change after fine-tuning?
+**Optional WhatsApp reflection.** Share one thing you learned in your own words. On one example, how did the answer change after fine-tuning?
 
 ## Milestone 6 — Check regressions and reproduce results
 
@@ -272,7 +272,7 @@ Rerun held-out evaluations from a clean setup where possible. Compare the base/a
 
 Reload the saved models and split IDs. Run the exercises 8 and 10 evaluations with their original settings. Record each original and repeated score side by side and investigate one difference, or explain why identical results were expected.
 
-**Optional WhatsApp reflection.** Which result could you reproduce, and what would you investigate next?
+**Optional WhatsApp reflection.** Share one thing you learned in your own words. Which result could you reproduce, and what would you investigate next?
 
 ## Computing options by exercise
 
