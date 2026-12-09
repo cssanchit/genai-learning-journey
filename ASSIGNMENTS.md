@@ -48,6 +48,8 @@ Use a sequence of three tokens and keep queries, keys and values fixed. Apply th
 
 Finish Exercise 2 with **Trace one Transformer block** in the same notebook. Predict whether replacing “today” with “tomorrow” changes the scores at “opens”. Compare both mask settings, then explain which words could influence that position. Keep the two measurements and your explanation.
 
+**Optional WhatsApp reflection.** Which word split or attention pattern surprised you?
+
 ## Milestone 2 — Prediction, BERT and explanations
 
 **Read and predict.** Read the abstract and Figure 1 of the [BERT paper](https://aclanthology.org/N19-1423/). A next-character model uses a prefix. BERT can use context on both sides of a missing word. A word attribution estimates how changing an input affects a particular score. Predict whether the time or the room name matters more in the toy BERT example.
@@ -90,6 +92,8 @@ Compare TF-IDF + logistic regression (CPU route) or a pretrained encoder classif
 
 For a self-contained task, write short fictional messages labeled scheduling or assessment. Split by underlying scenario so paraphrases stay together. Fit the vocabulary and majority rule on training examples only. Name the positive class when reporting binary metrics.
 
+**Optional WhatsApp reflection.** Pick one prediction. Which words did the explanation highlight?
+
 ## Milestone 3 — Build an LLM assistant
 
 **Read and predict.** Read the opening example in the [LLM notebook](notebooks/faq-llm.ipynb) under “Retrieve a rule, then generate an answer.” Retrieval selects evidence. Generation turns evidence into a reply. Predict what happens if the right document mentions opening time but omits closing time.
@@ -129,6 +133,8 @@ Give each document an ID. For each question, record all acceptable document IDs 
 Run the [small LLM lab in Colab](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-llm.ipynb) on CPU. Pass the retrieved rule and question to FLAN-T5-small. Compare generated answers with the extractive baseline on identical retrieved passages. Keep a row per question with its expected answer or “unknown”, expected source ID, retrieved ID, generated answer and your judgment. Reuse these rows in exercises 7 and 8. A relevant document can still lead to an unsupported answer. Count correct citations, unsupported answers and correct abstentions with denominators. If the model download is interrupted, save your questions and baseline results, then resume inference when available.
 
 For example, store “Lab A opens at 09:00” as document D01. “When does Lab A open?” should cite D01. If the collection gives no closing time, “When does it close?” should lead to abstention. Count supported citations among answered questions and correct abstentions among unanswerable questions. If a denominator is zero, report N/A.
+
+**Optional WhatsApp reflection.** What changed in one answer when you changed the input or settings?
 
 ## Milestone 4 — Evaluate and defend the assistant
 
@@ -186,6 +192,8 @@ Evaluate the FAQ assistant on a held-out set distinct from development questions
 
 Keep a simple baseline from exercises 5–6 (keyword retrieval followed by the top passage). Compare it with the assistant you refined in exercise 7. Freeze both before writing the evaluation questions. Write fresh paraphrases and unseen questions with known document IDs or an unanswerable label. Evaluate both systems on the same questions. Give counts alongside rates because one question can move a small-set score substantially.
 
+**Optional WhatsApp reflection.** Where did a safeguard help, or get in the way of a useful answer?
+
 ## Milestone 5 — Fine-tune with a small adapter
 
 **Read and predict.** Read the abstract of the [LoRA paper](https://arxiv.org/abs/2106.09685). An adapter learns a small update from example answers while the base weights stay fixed. Predict which behavior your examples might change and choose a question you will reserve for testing.
@@ -221,6 +229,8 @@ Prepare separate training, validation and held-out question–rule pairs. Includ
 
 
 Run the adapter section on CPU or select a Colab GPU runtime. Check the printed device before training. Start with its four training examples and one pass, then try your own small training set. Record loss, training time, trainable and total parameter counts. Choose settings on validation cases. When trying a new setup, reload the original checkpoint first so each adapter starts from the same base. Keep the test set for the final comparison. Compare the base and adapted models on the same held-out prompts. Explain one unchanged, improved or worse response. The separate CPU baseline notebook illustrates the low-rank matrix update on a tiny classifier.
+
+**Optional WhatsApp reflection.** On one example, how did the answer change after fine-tuning?
 
 ## Milestone 6 — Check regressions and reproduce results
 
@@ -261,6 +271,8 @@ Pair each perturbed input with its clean version and retain the expected label. 
 Rerun held-out evaluations from a clean setup where possible. Compare the base/adapted models you actually ran and the retrieval baseline/assistant. Report differences, compute used, failures to reproduce and a short demo summary. Explain what you would trust the system to do and what you would not.
 
 Reload the saved models and split IDs. Run the exercises 8 and 10 evaluations with their original settings. Record each original and repeated score side by side and investigate one difference, or explain why identical results were expected.
+
+**Optional WhatsApp reflection.** Which result could you reproduce, and what would you investigate next?
 
 ## Computing options by exercise
 

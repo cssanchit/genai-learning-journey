@@ -16,6 +16,8 @@ How many pieces does a computer see in “Lab-2 opens.”? Try two ways of split
 
 Each exercise links to a selected video or reading and gives you a question to take into the notebook. Each also has a **First try** and a **What to notice** question. Run the original example first, try the small change, and explain the result in Hindi or English before moving to the full experiment.
 
+After each milestone, you're welcome to send me a brief WhatsApp update using the number I shared with you. Two or three lines are enough: “I tried ___. I noticed ___. Next I want to ___.” If you're stuck, tell me what you tried and where you need a hand.
+
 ## What should it do?
 
 Suppose document D01 says “Lab A opens at 09:00 on weekdays.” These are two checks you can run on your assistant.
