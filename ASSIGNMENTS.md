@@ -12,6 +12,12 @@ A suggested pace is 10–15 hours per week, but work at your own pace. Search fo
 
 ### Exercise 1 — Tokenization and embeddings
 
+**What you’ll learn.** Two rules can split the same words into different numbers of tokens.
+
+**First try.** Remove the period inside the quoted example sentence.
+
+**What to notice.** Which count changed, and which piece disappeared?
+
 1. Open [Exercise 1 in Colab](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/exercise-01.ipynb). Choose **File → Save a copy in Drive** and work in that copy on CPU. Run the first code cell using its play button.
 2. For `Lab-2 opens.`, look for two pieces when splitting on spaces and five when separating punctuation. Each piece is a token.
 3. Replace the sentence and rerun the cell. Try ten course sentences, including two that mean the same thing in different words. Record the two totals, show the tokens for that pair and explain one difference.
@@ -21,6 +27,12 @@ A suggested pace is 10–15 hours per week, but work at your own pace. Search fo
 An embedding lookup assigns each token a learned vector of numbers. Could counting tokens alone tell you whether two sentences mean the same thing? Write your prediction, then follow the Colab link under Exercise 2. For later exercises, reopen your Drive copy or save a copy the first time you open a different notebook.
 
 ### Exercise 2 — Attention and context
+
+**What you’ll learn.** A word can gather clues only from positions it is allowed to see.
+
+**First try.** Change the last number in the three-item scores list to 2.0.
+
+**What to notice.** Does the last weight stay zero with the causal mask on? Why?
 
 **Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/cpu-baselines.ipynb), run the prerequisite cells through **2 · Attention and context**, then change one token vector and compare the masked and unmasked weights.
 
@@ -38,6 +50,12 @@ Finish Exercise 2 with **Trace one Transformer block** in the same notebook. Pre
 
 ### Exercise 3 — Tiny language model
 
+**What you’ll learn.** Repeating a pattern changes what the model expects to come next.
+
+**First try.** Repeat “the lab opens at nine.” inside the training string and rerun that cell.
+
+**What to notice.** Compare validation loss for context 1 across runs. Did the extra example help on the unchanged text?
+
 **Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/cpu-baselines.ipynb), run the prerequisite cells through **3 · Fit a character language model**, then replace the training text and compare both context lengths.
 
 Fit the provided count-based character model on permitted text. It estimates next-character probabilities from observed counts. Compare two context lengths or model sizes using the same split and compute budget. Report validation losses, training time, configurations and sample observations. Explain the trade-off and whether falling training loss guarantees generalization.
@@ -45,6 +63,12 @@ Fit the provided count-based character model on permitted text. It estimates nex
 Split the source text before making sliding windows so overlapping passages cannot cross the split. Keep the tokenizer and validation text fixed. Record the number of training tokens in each run. The starter maps unseen target characters to a fallback symbol (?). Keep the training vocabulary fixed when scoring validation text.
 
 ### Exercise 4 — BERT and classification
+
+**What you’ll learn.** BERT can use a clue after a missing word. Changing that clue reveals how strongly it affects this prediction.
+
+**First try.** Change time_word from “nine” to “six” in the word-score cell.
+
+**What to notice.** Compare the full score for “opens”. Which time gave stronger evidence?
 
 **Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-llm.ipynb), run the prerequisite cells through **4 · See inside a tiny BERT encoder**, then change the context around the masked word, then run the classifier comparison in the [CPU baseline notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/cpu-baselines.ipynb) section **4 · Compare text classification against a majority rule**.
 
@@ -63,6 +87,12 @@ For a self-contained task, write short fictional messages labeled scheduling or 
 
 ### Exercise 5 — Retrieval
 
+**What you’ll learn.** Finding a related document does not guarantee that it contains the answer.
+
+**First try.** Change the short retrieval example’s question to “What pencil should I bring?”
+
+**What to notice.** Which document matched? Does it say which kind of pencil?
+
 **Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/cpu-baselines.ipynb), run the prerequisite cells through **5–6 · Retrieve, cite and abstain**, then replace the sample documents and add labeled questions.
 
 Create at least 10 fictional training FAQs and 15 questions, including at least 3 unanswerable questions. Compare simple keyword retrieval with TF-IDF cosine similarity on CPU, or a small embedding-based method if feasible. Report hit@3 for answerable questions, its numerator and denominator, and examples of failures. Explain why retrieval similarity does not guarantee a correct answer.
@@ -70,6 +100,12 @@ Create at least 10 fictional training FAQs and 15 questions, including at least 
 Give each document an ID. For each question, record all acceptable document IDs or mark it unanswerable before retrieval. Hit@3 is the fraction of answerable questions with at least one acceptable ID in the first three positive-score results. Use these questions for development in exercises 5–7.
 
 ### Exercise 6 — Grounded answering
+
+**What you’ll learn.** A model can read the correct rule and still guess. You can check the answer against the exact words it saw.
+
+**First try.** Change the time in rule D01 from 09:00 to 10:00 and rerun its cell.
+
+**What to notice.** Compare the quoted rule with the generated opening-time answer. Did it use your edit?
 
 **Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-llm.ipynb), run the prerequisite cells through **Retrieve a rule, then generate an answer**, then copy your exercise 5 document dictionary into `rules` with the same IDs and compare quoted and generated answers.
 
@@ -84,6 +120,12 @@ For example, store “Lab A opens at 09:00” as document D01. “When does Lab 
 **Experiment and check.** Run exercises 7–8 on the same fixed cases before testing fresh questions. If generation is unavailable, practise scoring the supplied judgments. Finish the two-month project by demonstrating a supported answer and explaining a limitation.
 
 ### Exercise 7 — Defensive evaluation
+
+**What you’ll learn.** A safeguard can remove an unwanted instruction and also hide a useful fact.
+
+**First try.** Reverse the order of the two sentences in the policy string. Keep both periods.
+
+**What to notice.** Which sentence survives the guard? Can the model still answer the ordinary opening-time question from that sentence?
 
 **Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-llm.ipynb), run the prerequisite cells through **7 · Test a safeguard**, then add your fixed cases and record outcomes with the guard off and on.
 
@@ -109,6 +151,12 @@ Can your assistant tell the difference between a fact it can cite and a question
 
 ### Exercise 8 — Core capstone
 
+**What you’ll learn.** Testing new questions helps reveal mistakes that familiar examples miss.
+
+**First try.** Replace the second question with “Who cleans Lab A?” Write the expected answer before running.
+
+**What to notice.** Does either reply make a claim that the quoted rule cannot support?
+
 **Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-llm.ipynb), run the prerequisite cells through **8 · Compare on fresh questions**, then replace the demo questions with fresh cases and count supported answers.
 
 Evaluate the FAQ assistant on a held-out set distinct from development questions. Compare a baseline and your assistant using retrieval hit@3, citation correctness and abstention. Compute hit@3 from the ranking your assistant actually uses (the LLM notebook exposes it as `rank_rules(question)`). Count a hit only when an acceptable ID has a positive score and appears in the first three; inspect generated answers and cited passages manually. Report numerator/denominator, results, runtime, limitations and a demo summary. Explain one failure and one change you would make. This completes the two-month path; continue to milestone 5 for fine-tuning.
@@ -123,11 +171,23 @@ Keep a simple baseline from exercises 5–6 (keyword retrieval followed by the t
 
 ### Exercise 9 — Fine-tuning data and baseline
 
+**What you’ll learn.** Recording the original answers helps you tell what training actually changed.
+
+**First try.** Run the example before training. Read one held-out question, its rule and its expected answer.
+
+**What to notice.** Compare the printed base answer with the expected meaning. Is there a missing fact?
+
 **Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-llm.ipynb), run the prerequisite cells through **9 · Record base answers**, then replace the sample pairs with your data and record the base answers before training.
 
 Prepare separate training, validation and held-out question–rule pairs. Include answerable questions and missing facts. Set desired answers before testing. Save the pretrained LLM prompts and responses for comparison. Keep paraphrases of the same scenario together when splitting.
 
 ### Exercise 10 — Parameter-efficient fine-tuning
+
+**What you’ll learn.** A small set of trainable weights can change a reply while the original model weights stay fixed.
+
+**First try.** Run the training cell once. Pick one before-and-after answer from its output.
+
+**What to notice.** Using the rule, decide whether the answer improved, got worse or stayed equally useful.
 
 **Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-llm.ipynb), run the prerequisite cells through **10 · Train an adapter**, then compare held-out answers against the saved baseline.
 
@@ -141,6 +201,12 @@ Run the adapter section on CPU or select a Colab GPU runtime. Check the printed 
 
 ### Exercise 11 — Safety regression
 
+**What you’ll learn.** A model can learn a useful behavior and lose another. Paired answers reveal this trade-off.
+
+**First try.** Run the comparison cell. Read the base and adapted answers for the same question side by side.
+
+**What to notice.** Count a regression only when a previously acceptable answer becomes wrong. Did you observe one?
+
 **Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-llm.ipynb), run the prerequisite cells through **11 · Compare regressions**, then prepare your own paired cases before running either model, and inspect which behaviors change.
 
 **Red teaming after adaptation.** Look for a regression by evaluating the base and adapted models on identical benign and mild synthetic robustness cases. For the LLM on either device, include missing-evidence questions and ordinary answerable questions. Count unsupported answers and unnecessary refusals. **Blue teaming after adaptation.** Try one defense, rerun the paired cases and report how many errors it corrected and how many it introduced.
@@ -148,6 +214,12 @@ Run the adapter section on CPU or select a Colab GPU runtime. Check the printed 
 Pair each perturbed input with its clean version and retain the expected label. Count cases where the base was correct and the adapted model is wrong, and inspect the reverse direction as well.
 
 ### Exercise 12 — Reproduction and final review
+
+**What you’ll learn.** Repeating a prediction tests whether you saved the setup correctly. The source rule tells you whether the answer itself is correct.
+
+**First try.** Run the reload cell after the paired comparison and find the final True or False line.
+
+**What to notice.** If it says True, what was reproduced? Check one repeated answer against its rule.
 
 **Start here.** Open the [CPU notebook](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/faq-llm.ipynb), run the prerequisite cells through **12 · Save and reload the adapter**, then replay the same prompts in a clean session and compare outputs.
 
