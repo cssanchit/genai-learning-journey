@@ -14,6 +14,8 @@ Before opening the notebooks, explain the difference between **training** (updat
 
 **Checkpoint:** Training loss going down does not by itself guarantee good performance on new data. A test set must not be used to tune the model repeatedly.
 
+**Module 0 quiz:** [Complete the MCQ and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLSdv2Wm-fcRbMqEboRAmpTmSVVfWKOZzgOgEXudiIqKzgI4nsw/viewform). Enter your name and email so the maintainer can identify your response. These are short checkpoints, reviewed by the maintainer; they are not automatically graded.
+
 ## 1 · Tokens, embeddings and attention
 
 A model does not read raw text directly. A **tokenizer** turns text into IDs; an **embedding** maps each ID to a vector. Self-attention lets each position combine information from other allowed positions. A causal mask prevents a token from looking at later tokens.
@@ -26,6 +28,8 @@ A model does not read raw text directly. A **tokenizer** turns text into IDs; an
 4. Keep one screenshot or table, your prediction and a short explanation. Attention weights show how information is mixed in this calculation; they do not automatically prove a causal explanation.
 
 **Check yourself:** Why does a causal model mask future positions, and why is tokenization different from an embedding lookup?
+
+**Module 1 quiz:** [Complete the MCQ and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLSdbwqEepfrk3N4DhAwhjg01XV4dPt7iqTin3noWnG_c7DYczg/viewform). Enter your name and email so the maintainer can identify your response. These are short checkpoints, reviewed by the maintainer; they are not automatically graded.
 
 ## 2 · Language models and generation
 
@@ -40,6 +44,8 @@ In the [same Transformer notebook](https://colab.research.google.com/github/cssa
 
 **Check yourself:** What changes during training, and what changes during generation? The notebook's mini RAG section is optional background, not a required project.
 
+**Module 2 quiz:** [Complete the MCQ and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLScGwGNEan0iKf-Tc0aQOq03y3_75PGMaicWvINrlUQw3GjVpg/viewform). Enter your name and email so the maintainer can identify your response. These are short checkpoints, reviewed by the maintainer; they are not automatically graded.
+
 ## 3 · BERT and classification
 
 BERT is an encoder model that uses context on both sides of a token. Masked language modelling predicts a missing token; a classification head can be fine-tuned for a labelled task. A good evaluation uses data not used to train the classifier.
@@ -52,6 +58,8 @@ The later Fakeddit data and fine-tuning cells use external downloads, a large da
 
 **Check yourself:** How does BERT's bidirectional context differ from a causal model's mask?
 
+**Module 3 quiz:** [Complete the MCQ and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLScA_sAi1EMB4YJwz0rfR_JU-EyobakxTREB-1-EIHNHe46pFg/viewform). Enter your name and email so the maintainer can identify your response. These are short checkpoints, reviewed by the maintainer; they are not automatically graded.
+
 ## 4 · Fine-tuning and LoRA
 
 Fine-tuning adapts pretrained weights to a task. **LoRA** instead learns a small low-rank update while keeping the base weights fixed. Quantization reduces the precision of stored values; it is a separate idea from LoRA. Compare methods using the same data split and evaluation rather than assuming an adapter always improves results.
@@ -62,9 +70,13 @@ After running the toy exercise, draw a frozen weight matrix `W`, a low-rank upda
 
 **Check yourself:** How many parameters are in `W`, and in `B` (`4 × 1`) plus `A` (`1 × 4`)? Answer: 16 versus 8. Biases and other trainable layers are excluded in this toy comparison.
 
+**Module 4 quiz:** [Complete the MCQ and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLSd42yRlIQA_ieOnALWXC5e0aMEGJlZ7HBoqZkY2kBELPHehlA/viewform). Enter your name and email so the maintainer can identify your response. These are short checkpoints, reviewed by the maintainer; they are not automatically graded.
+
 ## 5 · LLM safety and evaluation — access required
 
 This supervised module is available after review. Complete the earlier modules first, then [request access to the LLM safety material](https://docs.google.com/forms/d/e/1FAIpQLSdn9CGO8Pv7o66iSpNIMweiI8b6-O5lBdXnJT4f9AiCK6qUOg/viewform). Include your name, institution, Google account email and learning purpose. Submitting the form does not grant access automatically. The maintainer will review your request and, if approved, share the private material with that Google account. You may continue to section 6 while waiting.
+
+After access is approved and you complete this module, take the [Module 5 quiz and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLSeIZcn6OCvK10Avr6q50QHjwO1LYR9n9cl1Ls3pr0YjQPVABg/viewform). Enter your name and email; responses are reviewed by the maintainer.
 
 ## 6 · Explainability
 
@@ -73,6 +85,8 @@ An explanation estimates which input features influenced a selected model output
 **Notebook:** [SHAP and LIME with BERT in Colab](https://colab.research.google.com/github/cssanchit/Intern-Project-Trustworthy-AI-GenAI/blob/main/notebooks/session-material/04-explainability.ipynb). Run the setup and examples in order. The notebook downloads a BERT model and packages; a GPU can help. Run the SHAP and LIME examples on the same review, change one word, and compare predicted probabilities and explanations. Read the faithfulness section; if its dependencies or compute are unavailable, report the exact error rather than claiming a result.
 
 Keep the original and changed text, predicted scores, two explanations, the method settings and one limitation. Explain whether deleting a word gives the same answer as an attribution and why the baseline matters.
+
+**Module 6 quiz:** [Complete the MCQ and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLScREQBFf9hE1y-z4dhY0aWoL2zvlwkSR0HXp5IwodVzDuLOcA/viewform). Enter your name and email so the maintainer can identify your response. These are short checkpoints, reviewed by the maintainer; they are not automatically graded.
 
 ## What to submit or keep
 
