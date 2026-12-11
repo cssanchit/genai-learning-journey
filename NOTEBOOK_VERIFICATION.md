@@ -12,3 +12,5 @@ These notes describe the checks performed on the local Mac CPU, not a guarantee 
 - **Original fine-tuning and safety workshop:** the supplied notebook had saved errors and requires a compatible GPU, gated model access, and repair of environment-specific paths and trainer APIs. Its upload and deletion cells are disabled in the reference copy. It is not a verified end-to-end exercise.
 
 The checked-in notebooks have saved outputs removed, so students produce and record their own results. The mini LoRA supplement is not the original workshop sheet and does not claim an experiment on a pretrained LLM.
+
+- **Student-flow review:** checked all eight Colab links and both BERT video pages. The Transformer tokenization cell now prints BERT IDs. In the BERT notebook, corrected false/true class descriptions and made precision, recall and F1 target class 0. The downloaded test split was checked against the supplied six-way labels; the full fine-tuning pipeline has not been rerun.
