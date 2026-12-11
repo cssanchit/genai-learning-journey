@@ -74,7 +74,7 @@ After running the toy exercise, draw a frozen weight matrix `W`, a low-rank upda
 
 ## 5 · LLM safety and evaluation — access required
 
-This supervised module is available after review. Complete the earlier modules first, then [request access to the LLM safety material](https://docs.google.com/forms/d/e/1FAIpQLSdn9CGO8Pv7o66iSpNIMweiI8b6-O5lBdXnJT4f9AiCK6qUOg/viewform). Include your name, institution, Google account email and learning purpose. Submitting the form does not grant access automatically. The maintainer will review your request and, if approved, share the private material with that Google account. You may continue to section 6 while waiting.
+This supervised module is available after review. Complete the earlier modules first, then [request access to the LLM safety material](https://docs.google.com/forms/d/e/1FAIpQLSdn9CGO8Pv7o66iSpNIMweiI8b6-O5lBdXnJT4f9AiCK6qUOg/viewform). Provide your name, college or university, Google account email, and learning purpose, and upload one student ID image or PDF (up to 10 MB). You may cover sensitive numbers not needed to verify student status. Google sign-in is required for the upload. Submitting the form does not grant access automatically. The maintainer will review your request and, if approved, share the private material with that Google account. You may continue to section 6 while waiting.
 
 After access is approved and you complete this module, take the [Module 5 quiz and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLSeIZcn6OCvK10Avr6q50QHjwO1LYR9n9cl1Ls3pr0YjQPVABg/viewform). Enter your name and email; responses are reviewed by the maintainer.
 
