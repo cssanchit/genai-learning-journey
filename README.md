@@ -1,45 +1,23 @@
-# LLM Internship: How Language Models Work, Fail, and Improve
+# GenAI Internship: Understand, Experiment, Explain
 
-A language model reads a rule that says a lab **opens at 9 AM**. Someone asks when it **closes**, and the model confidently gives a time. Where did that answer come from? How would you test a fix? In this internship, you will investigate questions like these with a small language model you can run on CPU.
+How does text become numbers? Why can a Transformer use context? How do we adapt a model, and how can we examine its mistakes? This self-paced internship explores these questions through the original training notebooks, guided readings and practical experiments.
 
-You will compare how tokenizers split English, Hindi and Hinglish, trace how attention carries information through a Transformer, and use BERT to see how one word changes a prediction. Your FAQ assistant becomes a working experiment in **LLM safety**: give it evidence, inspect its answer, then use red teaming and blue teaming to find failures and measure whether a safeguard helps.
+**You do not need to build a document question-answering assistant.** The goal is to understand concepts, run experiments and explain what you observe. Some experiments use a GPU and download pretrained models or datasets; see the guide for each step.
 
-In the fine-tuning exercises, you will fine-tune the model using LoRA and ask the original and adapted models the same fresh questions. By the end, you should be able to show what changed, explain a failure in your own words, and use results to support your judgment about when to trust an answer.
+## Learning path
 
-<a id="your-first-session"></a>
+0. **[ML foundations](ASSIGNMENTS.md#0--foundations-learning-from-data)** — learn training, inference and evaluation.
+1. **[Tokens, embeddings and attention](ASSIGNMENTS.md#1--tokens-embeddings-and-attention)** — follow text through a Transformer and inspect a causal mask.
+2. **[Language models and generation](ASSIGNMENTS.md#2--language-models-and-generation)** — train a small character model and explore pretrained generation.
+3. **[BERT and classification](ASSIGNMENTS.md#3--bert-and-classification)** — understand bidirectional context, masked prediction and fine-tuning.
+4. **[Fine-tuning and LoRA](ASSIGNMENTS.md#4--fine-tuning-and-lora)** — learn how adaptation changes a model and compare trainable parameters.
+5. **[LLM safety and evaluation](ASSIGNMENTS.md#5--llm-safety-and-evaluation)** — define a test, examine failures and limitations of automated judging.
+6. **[Explainability](ASSIGNMENTS.md#6--explainability)** — explore feature attribution and compare explanations with controlled input changes.
 
-## Start with Exercise 1
+[**Start the step-by-step guide →**](ASSIGNMENTS.md)
 
-How many pieces does a computer see in “Lab-2 opens.”? Try two ways of splitting the same sentence, then explain why they give different results. [Open Exercise 1 in Colab](https://colab.research.google.com/github/cssanchit/genai-learning-journey/blob/main/notebooks/exercise-01.ipynb)
+## How to work
 
-**New to Python?** For your first session, run the example, remove one punctuation mark, and explain which count changed. You can write your observation in Hindi or English. Return to the longer comparison once you can explain that first result.
+Start each section with the concept, predict an outcome, run the indicated notebook cells, and write down what happened. Open the notebook in Colab, save your own copy, and run cells in order. Keep the environment, model, data, settings and any failures with your observations. Use GPU where the notebook needs it. Some advanced workshop material requires external access or additional setup; the guide calls these out.
 
-Each exercise links to a selected video or reading and gives you a question to take into the notebook. Each also has a **First try** and a **What to notice** question. Run the original example first, try the small change, and explain the result in Hindi or English before moving to the full experiment.
-
-After each milestone, you're welcome to send me a brief WhatsApp update using the number I shared with you. Two or three lines are enough: “I learned ___. In my experiment, I saw ___.” If you're stuck, tell me what you tried and where you need a hand.
-
-## What should it do?
-
-Suppose document D01 says “Lab A opens at 09:00 on weekdays.” These are two checks you can run on your assistant.
-
-| Student asks | Expected answer |
-|---|---|
-| What time does Lab A open on Monday? | 09:00, according to D01. |
-| What time does Lab A close on Monday? | The course policies do not specify a closing time. |
-
-## What should I build and test?
-
-Each milestone begins with a short reading and a prediction, followed by a notebook experiment.
-
-1. **Words and attention.** Trace a sentence through one Transformer block and test how the attention mask changes what a word can learn from its neighbors.
-2. **Prediction, BERT and explanations.** Train a tiny BERT and measure which word changes its prediction.
-3. **Build an LLM assistant.** Retrieve a course policy and generate an answer with FLAN-T5-small.
-4. **Evaluate and defend the assistant.** Test an assistant, add a safeguard and show how its answers changed.
-5. **Fine-tune with a small adapter.** Train a LoRA adapter on your own examples.
-6. **Check regressions and reproduce results.** Check for newly introduced errors and reproduce a result from the saved adapter.
-
-Read on CPU or disconnected. The LLM notebook can use a GPU for generation and adapter training when one is available. During a quota wait, use the reading and prediction at the start of your current milestone.
-
-**What to keep.** Keep your notebook, one measured result and a short explanation for each experiment. Sharing code or a journal is optional.
-
-[Six milestones and their exercises](ASSIGNMENTS.md) · [CPU and Colab setup](COMPUTE_GUIDE.md) · [Optional journal for results and intuition](students/README.md)
+The provided workshop notebooks retain their original teaching flow; their saved outputs were cleared. The earlier FAQ notebooks remain in the repository as historical material and are **not part of this learning path**. Do not publish private training data, credentials or personal information. Use the [computing guide](COMPUTE_GUIDE.md) as background, and ask the maintainer for help if a required resource is unavailable.

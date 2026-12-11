@@ -1,11 +1,5 @@
-# Facilitator notes
+# Maintainer guide
 
-The internship has six milestones. Encourage students to revisit experiments and explain their observations in their own words.
+The current internship follows the concept-led [student guide](ASSIGNMENTS.md), not the earlier FAQ assistant project. Each section asks for a prediction, a practical or reading, an observation and an explanation. Agree a private submission method and deadline with each student; do not ask them to publish private data or credentials.
 
-Each learner can create an independent repository and optionally save results in a journal. After saving a journal entry, `python check_progress.py` shows each exercise as not started, in progress, blocked or completed as reported by the learner. These labels are self-reported, not an assessment of understanding. Journal entries and code submission are optional; a learner may use private notes instead. Public repositories expose results to everyone.
-
-For learners who voluntarily share public repositories, the existing [optional collector](collect_results.py) can create a consolidated view when useful. Copy [the example roster](roster.example.json), set each entry’s alias to its folder name under `students/` (omit alias for older `submissions/` journals), list the shared repositories, and run `python collect_results.py --roster roster.json --output progress.md`. The `last_exercise` value in that optional technical format sets the highest exercise to fetch. A 404 may indicate a missing file, wrong branch or inaccessible repository. The collector does not execute student code or verify results, and supports public repositories only. The collection script can be run manually; GitHub Actions is not configured yet. No roster or scheduled monitoring is needed for the learning journey.
-
-Each exercise has a CPU route, including FLAN-T5-small inference in exercise 6 and real LoRA fine-tuning in exercise 10. Ask interns to show the exact passage, question and generated response before interpreting an accuracy score. [Compute setup](COMPUTE_GUIDE.md) explains Colab and GPU limits. When discussing work, focus on the learner's reasoning, observed results and questions, not raw scores across different datasets or hardware.
-
-Review worksheet and third-party licenses before publishing. The original worksheets are referenced, not redistributed here.
+The original workshop notebook copies preserve their teaching flow and omit saved outputs. Consult [SOURCE_MAP.md](SOURCE_MAP.md) for their relationship to the source sessions. GPU availability, model access and external datasets are not guaranteed. The fine-tuning workshop is an advanced reference pending repair; its upload and deletion cells are disabled. The LoRA intuition supplement is a runnable toy demonstration, not evidence of real-model fine-tuning performance. Do not treat the historical FAQ notebooks or old automated checker as completion requirements for this version.
