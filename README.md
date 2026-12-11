@@ -1,4 +1,4 @@
-# GenAI Internship: Understand, Experiment, Explain
+# Intern Project: Trustworthy AI for Generative AI
 
 How does text become numbers? Why can a Transformer use context? How do we adapt a model, and how can we examine its mistakes? This self-paced internship explores these questions through the original training notebooks, guided readings and practical experiments.
 
