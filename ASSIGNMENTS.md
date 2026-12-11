@@ -23,9 +23,10 @@ A model does not read raw text directly. A **tokenizer** turns text into IDs; an
 **Notebook:** [Transformer workshop in Colab](https://colab.research.google.com/github/cssanchit/Intern-Project-Trustworthy-AI-GenAI/blob/main/notebooks/session-material/01-transformers-genai.ipynb). Run **Parts 0–3**, including their code cells and plots. Use a GPU if available; the initial concepts do not require training a large model.
 
 1. Before running, predict whether GPT-2 and BERT split the same sentence into identical pieces. Run **Part 1**. Change the `text` variable to one English sentence, rerun that cell, and record both models’ tokens and IDs. Repeat with one Hindi or Hinglish sentence. Note one difference. Are IDs the embedding vectors?
-2. In **Part 2**, inspect Q, K and V and the attention heatmap. Explain what one row represents; check whether its weights sum to one.
-3. Run the causal mask example. Which positions are hidden from an earlier token? Compare the masked and unmasked plots. In **Part 3**, identify positional information, multiple heads, residual connections and the feed-forward layer.
-4. Keep one screenshot or table, your prediction and a short explanation. Attention weights show how information is mixed in this calculation; they do not automatically prove a causal explanation.
+2. Run the next **embedding** cell. Record the number of GPT-2 tokens, `d_model`, the output shape, and the first two vectors. For `n` tokens, explain why the shape is `(n, 8)`: each token ID selects one row of the embedding table. Change the sentence in the tokenizer cell, rerun that cell and then the embedding cell, and check the new shape. The table in this example is randomly initialised, not GPT-2's pretrained embeddings; its numbers do not demonstrate learned word meanings. Re-running the embedding cell creates a new table, so vector values can change even for the same ID.
+3. In **Part 2**, inspect Q, K and V and the attention heatmap. Explain what one row represents; check whether its weights sum to one.
+4. Run the causal mask example. Which positions are hidden from an earlier token? Compare the masked and unmasked plots. In **Part 3**, identify positional information, multiple heads, residual connections and the feed-forward layer.
+5. Keep one screenshot or table, your prediction and a short explanation. Attention weights show how information is mixed in this calculation; they do not automatically prove a causal explanation.
 
 **Check yourself:** Why does a causal model mask future positions, and why is tokenization different from an embedding lookup?
 
@@ -42,7 +43,15 @@ In the [same Transformer notebook](https://colab.research.google.com/github/cssa
 3. Run the pretrained model examples. Compare encoder-only BERT, encoder–decoder BART and decoder-only GPT in one sentence each.
 4. Compare at least two temperatures for the same prompt and settings. Record outputs and discuss variation without claiming one output is necessarily correct.
 
-**Check yourself:** What changes during training, and what changes during generation? The notebook's mini RAG section is optional background, not a required project.
+**Check yourself:** What changes during training, and what changes during generation?
+
+### Explore retrieval
+
+Retrieval finds existing text that is similar to a query; it does not itself generate an answer. In the same notebook, return to **Part 7**. Run the Part 0 installation and setup cells first, then run the Part 7 cell that loads `SentenceTransformer` and creates `doc_emb`, followed by the cell defining `retrieve` and printing its first results. These cells download a pretrained model. You do not need to run the later `rag_answer` or chat cells.
+
+1. Record the document embedding shape and explain what its two dimensions represent. Unlike the random token-embedding table in Part 1, this pretrained model produces a vector for each whole text.
+2. Call `retrieve("When is the assignment due?", k=2)` and record both texts and scores. Predict and then test `retrieve("Where is the lab?", k=2)` and `retrieve("Who is the course director?", k=2)`.
+3. For each query, check the returned text yourself: does it actually contain the requested information? Explain why the highest-ranked result can still be irrelevant, particularly when no document contains the answer. A similarity score is not a guarantee of a correct answer.
 
 **Module 2 quiz:** [Complete the MCQ and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLScGwGNEan0iKf-Tc0aQOq03y3_75PGMaicWvINrlUQw3GjVpg/viewform). Enter your name and email so the maintainer can identify your response. These are short checkpoints, reviewed by the maintainer; they are not automatically graded.
 
