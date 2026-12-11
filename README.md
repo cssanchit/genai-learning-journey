@@ -2,7 +2,7 @@
 
 How does text become numbers? Why can a Transformer use context? How do we adapt a model, and how can we examine its mistakes? This self-paced internship explores these questions through the original training notebooks, guided readings and practical experiments.
 
-**You do not need to build a document question-answering assistant.** The goal is to understand concepts, run experiments and explain what you observe. Some experiments use a GPU and download pretrained models or datasets; see the guide for each step.
+The goal is to understand concepts, run experiments and explain what you observe. Some experiments use a GPU and download pretrained models or datasets; see the guide for each step.
 
 ## Learning path
 
