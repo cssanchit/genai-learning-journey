@@ -6,13 +6,13 @@ The goal is to understand concepts, run experiments and explain what you observe
 
 ## Learning path
 
-1 **[ML foundations](ASSIGNMENTS.md#1--foundations-learning-from-data)** — learn training, inference and evaluation.
-2 **[Tokens, embeddings and attention](ASSIGNMENTS.md#2--tokens-embeddings-and-attention)** — follow text through a Transformer and inspect a causal mask.
-3 **[Language models and generation](ASSIGNMENTS.md#3--language-models-and-generation)** — train a small character model and explore pretrained generation.
-4 **[BERT and classification](ASSIGNMENTS.md#4--bert-and-classification)** — understand bidirectional context, masked prediction and fine-tuning.
-5 **[Fine-tuning and LoRA](ASSIGNMENTS.md#5--fine-tuning-and-lora)** — learn how adaptation changes a model and compare trainable parameters.
-6 **[LLM safety and evaluation](ASSIGNMENTS.md#6--llm-safety-and-evaluation--access-required)** — request access to the supervised safety material.
-7 **[Explainability](ASSIGNMENTS.md#7--explainability)** — explore feature attribution and compare explanations with controlled input changes.
+1. **[ML foundations](ASSIGNMENTS.md#1--foundations-learning-from-data)** — learn training, inference and evaluation.
+2. **[Tokens, embeddings and attention](ASSIGNMENTS.md#2--tokens-embeddings-and-attention)** — follow text through a Transformer and inspect a causal mask.
+3. **[Language models and generation](ASSIGNMENTS.md#3--language-models-and-generation)** — train a small character model and explore pretrained generation.
+4. **[BERT and classification](ASSIGNMENTS.md#4--bert-and-classification)** — understand bidirectional context, masked prediction and fine-tuning.
+5. **[Fine-tuning and LoRA](ASSIGNMENTS.md#5--fine-tuning-and-lora)** — learn how adaptation changes a model and compare trainable parameters.
+6. **[LLM safety and evaluation](ASSIGNMENTS.md#6--llm-safety-and-evaluation--access-required)** — request access to the supervised safety material.
+7. **[Explainability](ASSIGNMENTS.md#7--explainability)** — explore feature attribution and compare explanations with controlled input changes.
 
 [**Start the step-by-step guide →**](ASSIGNMENTS.md)
 

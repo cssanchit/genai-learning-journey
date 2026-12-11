@@ -1,10 +1,10 @@
 # GenAI internship: concept-by-concept guide
 
-This guide turns the workshop material into a learning sequence. You are learning how models work and how to evaluate them; **building a document assistant is not required**. For each section: read the intuition, make the prediction, run the indicated cells and keep a short observation. The source notebooks are workshop material; library versions, access and compute needs can change. If a cell fails, record its error and continue with independent sections.
+This guide turns the workshop material into a learning sequence. You are learning how models work and how to evaluate them. For each section: read the intuition, make the prediction, run the indicated cells and keep a short observation. The source notebooks are workshop material; library versions, access and compute needs can change. If a cell fails, record its error and continue with independent sections.
 
 ## Before you start
 
-You should know basic Python, lists and functions. For each Colab notebook: open the link, choose **File → Save a copy in Drive**, select a runtime (GPU where requested), and run the relevant cells from the beginning in order. Do not share notebook outputs containing private information. Record Python, library versions, runtime type, model name and the changes you make. Internet access is required for model and dataset downloads. Do not paste tokens into a shared notebook.
+You should know basic Python, lists and functions. For each Colab notebook: open the link and choose **Copy to Drive** (or **File → Save a copy in Drive**). This creates your own notebook; edits and outputs in your copy do not change the GitHub original or another student’s copy. Check your copy’s **Share → General access**: keep it **Restricted** and share only with the maintainer when requested. Then select a runtime (GPU where requested) and run the relevant cells from the beginning in order. If you receive an access-controlled Drive notebook, open it with Viewer access and make your own copy before editing it. The maintainer should grant approved students Viewer access to the original, not Editor access. Do not share notebook outputs containing private information. Record Python, library versions, runtime type, model name and the changes you make. Internet access is required for model and dataset downloads. Do not paste tokens into a shared notebook.
 
 ## 1 · Foundations: learning from data
 
