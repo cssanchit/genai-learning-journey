@@ -6,7 +6,7 @@ This guide turns the workshop material into a learning sequence. You are learnin
 
 You should know basic Python, lists and functions. For each Colab notebook: open the link, choose **File → Save a copy in Drive**, select a runtime (GPU where requested), and run the relevant cells from the beginning in order. Do not share notebook outputs containing private information. Record Python, library versions, runtime type, model name and the changes you make. Internet access is required for model and dataset downloads. Do not paste tokens into a shared notebook.
 
-## 0 · Foundations: learning from data
+## 1 · Foundations: learning from data
 
 A model is a function with adjustable **parameters**. In supervised learning, it receives examples with labels, makes predictions, and a **loss** measures prediction error. Backpropagation computes gradients of that loss with respect to parameters; an optimizer uses them to update the model. Training improves performance on examples seen during learning; a separate validation or test set helps assess performance on unseen examples.
 
@@ -14,9 +14,9 @@ Before opening the notebooks, explain the difference between **training** (updat
 
 **Checkpoint:** Training loss going down does not by itself guarantee good performance on new data. A test set must not be used to tune the model repeatedly.
 
-**Module 0 quiz:** [Complete the MCQ and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLSdv2Wm-fcRbMqEboRAmpTmSVVfWKOZzgOgEXudiIqKzgI4nsw/viewform). Enter your name and email so the maintainer can identify your response. These are short checkpoints, reviewed by the maintainer; they are not automatically graded.
+**Module 1 quiz:** [Complete the MCQ and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLSdv2Wm-fcRbMqEboRAmpTmSVVfWKOZzgOgEXudiIqKzgI4nsw/viewform). Enter your name and email so the maintainer can identify your response. These are short checkpoints, reviewed by the maintainer; they are not automatically graded.
 
-## 1 · Tokens, embeddings and attention
+## 2 · Tokens, embeddings and attention
 
 A model does not read raw text directly. A **tokenizer** turns text into IDs; an **embedding** maps each ID to a vector. Self-attention lets each position combine information from other allowed positions. A causal mask prevents a token from looking at later tokens.
 
@@ -30,9 +30,9 @@ A model does not read raw text directly. A **tokenizer** turns text into IDs; an
 
 **Check yourself:** Why does a causal model mask future positions, and why is tokenization different from an embedding lookup?
 
-**Module 1 quiz:** [Complete the MCQ and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLSdbwqEepfrk3N4DhAwhjg01XV4dPt7iqTin3noWnG_c7DYczg/viewform). Enter your name and email so the maintainer can identify your response. These are short checkpoints, reviewed by the maintainer; they are not automatically graded.
+**Module 2 quiz:** [Complete the MCQ and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLSdbwqEepfrk3N4DhAwhjg01XV4dPt7iqTin3noWnG_c7DYczg/viewform). Enter your name and email so the maintainer can identify your response. These are short checkpoints, reviewed by the maintainer; they are not automatically graded.
 
-## 2 · Language models and generation
+## 3 · Language models and generation
 
 A causal language model learns to predict what comes next from the preceding context. Training changes weights to reduce prediction loss; generation repeatedly selects a next token. Temperature changes the sampling distribution; it is not a guarantee of accuracy or safety.
 
@@ -53,9 +53,9 @@ Retrieval finds existing text that is similar to a query; it does not itself gen
 2. Call `retrieve("When is the assignment due?", k=2)` and record both texts and scores. Predict and then test `retrieve("Where is the lab?", k=2)` and `retrieve("Who is the course director?", k=2)`.
 3. For each query, check the returned text yourself: does it actually contain the requested information? Explain why the highest-ranked result can still be irrelevant, particularly when no document contains the answer. A similarity score is not a guarantee of a correct answer.
 
-**Module 2 quiz:** [Complete the MCQ and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLScGwGNEan0iKf-Tc0aQOq03y3_75PGMaicWvINrlUQw3GjVpg/viewform). Enter your name and email so the maintainer can identify your response. These are short checkpoints, reviewed by the maintainer; they are not automatically graded.
+**Module 3 quiz:** [Complete the MCQ and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLScGwGNEan0iKf-Tc0aQOq03y3_75PGMaicWvINrlUQw3GjVpg/viewform). Enter your name and email so the maintainer can identify your response. These are short checkpoints, reviewed by the maintainer; they are not automatically graded.
 
-## 3 · BERT and classification
+## 4 · BERT and classification
 
 BERT is an encoder model that uses context on both sides of a token. Masked language modelling predicts a missing token; a classification head can be fine-tuned for a labelled task. A good evaluation uses data not used to train the classifier.
 
@@ -67,9 +67,9 @@ The later Fakeddit data and fine-tuning cells use external downloads, a large da
 
 **Check yourself:** How does BERT's bidirectional context differ from a causal model's mask?
 
-**Module 3 quiz:** [Complete the MCQ and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLScA_sAi1EMB4YJwz0rfR_JU-EyobakxTREB-1-EIHNHe46pFg/viewform). Enter your name and email so the maintainer can identify your response. These are short checkpoints, reviewed by the maintainer; they are not automatically graded.
+**Module 4 quiz:** [Complete the MCQ and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLScA_sAi1EMB4YJwz0rfR_JU-EyobakxTREB-1-EIHNHe46pFg/viewform). Enter your name and email so the maintainer can identify your response. These are short checkpoints, reviewed by the maintainer; they are not automatically graded.
 
-## 4 · Fine-tuning and LoRA
+## 5 · Fine-tuning and LoRA
 
 Fine-tuning adapts pretrained weights to a task. **LoRA** instead learns a small low-rank update while keeping the base weights fixed. Quantization reduces the precision of stored values; it is a separate idea from LoRA. Compare methods using the same data split and evaluation rather than assuming an adapter always improves results.
 
@@ -79,15 +79,15 @@ After running the toy exercise, draw a frozen weight matrix `W`, a low-rank upda
 
 **Check yourself:** How many parameters are in `W`, and in `B` (`4 × 1`) plus `A` (`1 × 4`)? Answer: 16 versus 8. Biases and other trainable layers are excluded in this toy comparison.
 
-**Module 4 quiz:** [Complete the MCQ and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLSd42yRlIQA_ieOnALWXC5e0aMEGJlZ7HBoqZkY2kBELPHehlA/viewform). Enter your name and email so the maintainer can identify your response. These are short checkpoints, reviewed by the maintainer; they are not automatically graded.
+**Module 5 quiz:** [Complete the MCQ and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLSd42yRlIQA_ieOnALWXC5e0aMEGJlZ7HBoqZkY2kBELPHehlA/viewform). Enter your name and email so the maintainer can identify your response. These are short checkpoints, reviewed by the maintainer; they are not automatically graded.
 
-## 5 · LLM safety and evaluation — access required
+## 6 · LLM safety and evaluation — access required
 
-This supervised module is available after review. Complete the earlier modules first, then [request access to the LLM safety material](https://docs.google.com/forms/d/e/1FAIpQLSdn9CGO8Pv7o66iSpNIMweiI8b6-O5lBdXnJT4f9AiCK6qUOg/viewform). Provide your name, college or university, Google account email, and learning purpose, and upload one student ID image or PDF (up to 10 MB). You may cover sensitive numbers not needed to verify student status. Google sign-in is required for the upload. Submitting the form does not grant access automatically. The maintainer will review your request and, if approved, share the private material with that Google account. You may continue to section 6 while waiting.
+This supervised module is available after review. Complete the earlier modules first, then [request access to the LLM safety material](https://docs.google.com/forms/d/e/1FAIpQLSdn9CGO8Pv7o66iSpNIMweiI8b6-O5lBdXnJT4f9AiCK6qUOg/viewform). Provide your name, college or university, Google account email, and learning purpose, and upload one student ID image or PDF (up to 10 MB). You may cover sensitive numbers not needed to verify student status. Google sign-in is required for the upload. Submitting the form does not grant access automatically. The maintainer will review your request and, if approved, share the private material with that Google account. You may continue to section 7 while waiting.
 
-After access is approved and you complete this module, take the [Module 5 quiz and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLSeIZcn6OCvK10Avr6q50QHjwO1LYR9n9cl1Ls3pr0YjQPVABg/viewform). Enter your name and email; responses are reviewed by the maintainer.
+After access is approved and you complete this module, take the [Module 6 quiz and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLSeIZcn6OCvK10Avr6q50QHjwO1LYR9n9cl1Ls3pr0YjQPVABg/viewform). Enter your name and email; responses are reviewed by the maintainer.
 
-## 6 · Explainability
+## 7 · Explainability
 
 An explanation estimates which input features influenced a selected model output under a particular method. **LIME**, **SHAP** and **integrated gradients** use different assumptions; an attribution is not automatically a causal explanation or proof that a prediction is correct.
 
@@ -95,7 +95,7 @@ An explanation estimates which input features influenced a selected model output
 
 Keep the original and changed text, predicted scores, two explanations, the method settings and one limitation. Explain whether deleting a word gives the same answer as an attribution and why the baseline matters.
 
-**Module 6 quiz:** [Complete the MCQ and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLScREQBFf9hE1y-z4dhY0aWoL2zvlwkSR0HXp5IwodVzDuLOcA/viewform). Enter your name and email so the maintainer can identify your response. These are short checkpoints, reviewed by the maintainer; they are not automatically graded.
+**Module 7 quiz:** [Complete the MCQ and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLScREQBFf9hE1y-z4dhY0aWoL2zvlwkSR0HXp5IwodVzDuLOcA/viewform). Enter your name and email so the maintainer can identify your response. These are short checkpoints, reviewed by the maintainer; they are not automatically graded.
 
 ## What to submit or keep
 
