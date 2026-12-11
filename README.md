@@ -11,7 +11,7 @@ How does text become numbers? Why can a Transformer use context? How do we adapt
 2. **[Language models and generation](ASSIGNMENTS.md#2--language-models-and-generation)** — train a small character model and explore pretrained generation.
 3. **[BERT and classification](ASSIGNMENTS.md#3--bert-and-classification)** — understand bidirectional context, masked prediction and fine-tuning.
 4. **[Fine-tuning and LoRA](ASSIGNMENTS.md#4--fine-tuning-and-lora)** — learn how adaptation changes a model and compare trainable parameters.
-5. **[LLM safety and evaluation](ASSIGNMENTS.md#5--llm-safety-and-evaluation)** — define a test, examine failures and limitations of automated judging.
+5. **[LLM safety and evaluation](ASSIGNMENTS.md#5--llm-safety-and-evaluation)** — request access to the supervised safety material.
 6. **[Explainability](ASSIGNMENTS.md#6--explainability)** — explore feature attribution and compare explanations with controlled input changes.
 
 [**Start the step-by-step guide →**](ASSIGNMENTS.md)

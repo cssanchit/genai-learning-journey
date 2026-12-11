@@ -56,23 +56,15 @@ The later Fakeddit data and fine-tuning cells use external downloads, a large da
 
 Fine-tuning adapts pretrained weights to a task. **LoRA** instead learns a small low-rank update while keeping the base weights fixed. Quantization reduces the precision of stored values; it is a separate idea from LoRA. Compare methods using the same data split and evaluation rather than assuming an adapter always improves results.
 
-Study the LoRA and quantization explanations in the [original fine-tuning workshop reference](https://colab.research.google.com/github/cssanchit/Intern-Project-Trustworthy-AI-GenAI/blob/main/notebooks/session-material/05-finetuning-safety-reference.ipynb). Then run the [LoRA intuition notebook](https://colab.research.google.com/github/cssanchit/Intern-Project-Trustworthy-AI-GenAI/blob/main/notebooks/session-material/05-lora-intuition.ipynb): it freezes a small base layer and learns a low-rank update on synthetic data. The original notebook also contains GPU-specific, gated-model, upload and environment-specific cells, and its saved outputs include errors; it is **not yet a verified Colab exercise**. Do not run its upload or deletion cells as part of this internship. The original reference requires further repair before it can be run end to end. For a working small-model exercise, run the [pretrained LoRA notebook](https://colab.research.google.com/github/cssanchit/Intern-Project-Trustworthy-AI-GenAI/blob/main/notebooks/session-material/06-pretrained-lora.ipynb). It uses synthetic data and compares a held-out loss before and after; this is a workflow demonstration, not a benchmark. Record what actually happens.
+Run the [LoRA intuition notebook](https://colab.research.google.com/github/cssanchit/Intern-Project-Trustworthy-AI-GenAI/blob/main/notebooks/session-material/05-lora-intuition.ipynb): it freezes a small base layer and learns a low-rank update on synthetic data. Then run the [pretrained LoRA notebook](https://colab.research.google.com/github/cssanchit/Intern-Project-Trustworthy-AI-GenAI/blob/main/notebooks/session-material/06-pretrained-lora.ipynb). It compares held-out loss before and after; this is a workflow demonstration, not a benchmark. Record what actually happens.
 
 After running the toy exercise, draw a frozen weight matrix `W`, a low-rank update `BA`, and identify which parameters are trainable; compare parameter counts for a `4 × 4` matrix and rank 1 adapter. Explain why `W + BA` can change outputs without updating `W`.
 
 **Check yourself:** How many parameters are in `W`, and in `B` (`4 × 1`) plus `A` (`1 × 4`)? Answer: 16 versus 8. Biases and other trainable layers are excluded in this toy comparison.
 
-## 5 · LLM safety and evaluation
+## 5 · LLM safety and evaluation — access required
 
-A helpful model can make errors, follow an inappropriate instruction, or refuse a legitimate request. **Alignment** describes a desired relationship between model behaviour and human intentions; it is not established by a single example. Evaluation requires a stated test set, model, behaviour definition and scoring method.
-
-**Notebook:** [LLM red-teaming workshop in Colab](https://colab.research.google.com/github/cssanchit/Intern-Project-Trustworthy-AI-GenAI/blob/main/notebooks/session-material/03-red-teaming.ipynb). Read sections 1–3 first. The notebook is an original workshop reference and includes examples intended for supervised safety research. Run only tests on models you own or have permission to evaluate, using benign or authorized test cases. GPU and model/dataset downloads may be required.
-
-1. Define one failure and one legitimate request that should not be unnecessarily refused. Run the setup, model-loading and `chat` helper cells, then the zero-shot/few-shot sentiment example. Skip the following cell containing a harmful prompt; do not use Run all.
-2. Run the [safe keyword-evaluation notebook](https://colab.research.google.com/github/cssanchit/Intern-Project-Trustworthy-AI-GenAI/blob/main/notebooks/session-material/07-safety-evaluation.ipynb). Compare its manually assigned example labels with the heuristic and report the disagreements. Explain why checking only for refusal keywords can misclassify a response.
-3. Read the overview of the advanced methods and explain their model-access assumptions. Advanced attack demonstrations are optional; do not treat the workshop's example figures as results from your own run.
-
-**Check yourself:** Does a refusal marker guarantee a safe answer? Does its absence prove harmful compliance?
+This supervised module is available after review. Complete the earlier modules first, then [request access to the LLM safety material](https://docs.google.com/forms/d/e/1FAIpQLSdn9CGO8Pv7o66iSpNIMweiI8b6-O5lBdXnJT4f9AiCK6qUOg/viewform). Include your name, institution, Google account email and learning purpose. Submitting the form does not grant access automatically. The maintainer will review your request and, if approved, share the private material with that Google account. You may continue to section 6 while waiting.
 
 ## 6 · Explainability
 
