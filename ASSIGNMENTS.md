@@ -4,19 +4,28 @@ This guide turns the workshop material into a learning sequence. You are learnin
 
 ## Before you start
 
-You should know basic Python, lists and functions. The quizzes and access request require Google account sign-in and record your verified account email with your response. For each Colab notebook: open the link and choose **Copy to Drive** (or **File → Save a copy in Drive**). This creates your own notebook; edits and outputs in your copy do not change the GitHub original or another student’s copy. Check your copy’s **Share → General access**: keep it **Restricted** and share only with the maintainer when requested. Then select a runtime (GPU where requested) and run the relevant cells from the beginning in order. If you receive an access-controlled Drive notebook, open it with Viewer access and make your own copy before editing it. The maintainer should grant approved students Viewer access to the original, not Editor access. Do not share notebook outputs containing private information. Record Python, library versions, runtime type, model name and the changes you make. Internet access is required for model and dataset downloads. Do not paste tokens into a shared notebook.
+You should know basic Python, lists and functions. The quizzes and access request require Google sign-in and record your verified account email. Use the same account throughout. The maintainer reviews quiz responses. For each Colab notebook: open the link and choose **Copy to Drive** (or **File → Save a copy in Drive**). This creates your own notebook; edits and outputs in your copy do not change the GitHub original or another student’s copy. Check your copy’s **Share → General access**: keep it **Restricted** and share only with the maintainer when requested. Then select a runtime (GPU where requested) and run the relevant cells from the beginning in order. If you receive an access-controlled Drive notebook, open it with Viewer access and make your own copy before editing it. The maintainer should grant approved students Viewer access to the original, not Editor access. Do not share notebook outputs containing private information. Record Python, library versions, runtime type, model name and the changes you make. Internet access is required for model and dataset downloads. Do not paste tokens into a shared notebook.
 
 ## 1 · Foundations: learning from data
 
 A model is a function with adjustable **parameters**. In supervised learning, it receives examples with labels, makes predictions, and a **loss** measures prediction error. Backpropagation computes gradients of that loss with respect to parameters; an optimizer uses them to update the model. Training improves performance on examples seen during learning; a separate validation or test set helps assess performance on unseen examples.
 
-Before opening the notebooks, explain the difference between **training** (updating weights) and **inference** (using fixed weights). For a two-class classifier, write down a true positive, false positive and false negative; explain why accuracy can be misleading if one class is rare. In the original training material, the AI/ML lecture covers this background. Return to these ideas when you reach BERT and LoRA.
+Before opening the notebooks, explain the difference between **training** (updating weights) and **inference** (using fixed weights). For a two-class classifier, write down a true positive, false positive and false negative; explain why accuracy can be misleading if one class is rare. Use the worked example below to check your definitions. You can complete this module on paper or in a text file.
 
 **Checkpoint:** Training loss going down does not by itself guarantee good performance on new data. A test set must not be used to tune the model repeatedly.
 
-**Worked evaluation example:** A classifier evaluates 100 examples: 10 are positive and 90 are negative. It predicts 6 of the positives and incorrectly flags 9 negatives. Thus TP = 6, FN = 4, FP = 9 and TN = 81. Accuracy is `(6 + 81) / 100 = 87%`, but positive-class precision is `6 / (6 + 9) = 40%` and recall is `6 / (6 + 4) = 60%`. Explain why accuracy alone hides the missed positives and false alarms. Check the positive label before calculating metrics on another dataset.
+**Worked evaluation example:** A classifier evaluates 100 examples: 10 are positive and 90 are negative. It correctly flags 6 positives (true positives), misses 4 (false negatives), and incorrectly flags 9 negatives (false positives). The remaining 81 are true negatives. Accuracy is `(6 + 81) / 100 = 87%`, but positive-class precision is `6 / (6 + 9) = 40%` and recall is `6 / (6 + 4) = 60%`. Explain why accuracy alone hides the missed positives and false alarms. Check the positive label before calculating metrics on another dataset.
 
-**Module 1 quiz:** [Complete the MCQ and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLSdv2Wm-fcRbMqEboRAmpTmSVVfWKOZzgOgEXudiIqKzgI4nsw/viewform). Enter your name and email so the maintainer can identify your response. These are short checkpoints, reviewed by the maintainer; they are not automatically graded.
+**Try it yourself.** On the same 100 examples, a second classifier predicts “negative” for every example. Before calculating, predict whether its accuracy will rise or fall. Write its four confusion-matrix counts, calculate accuracy and positive-class recall, and say which classifier you would choose if missing a positive were costly. Keep the calculation and your reason with your quiz notes.
+
+<details>
+<summary>Check your calculation</summary>
+
+TP = 0, FN = 10, FP = 0 and TN = 90. The second classifier reaches 90% accuracy and 0% positive-class recall. The first classifier catches 6 of the 10 positives at the cost of 9 false alarms.
+
+</details>
+
+**Module 1 quiz:** [Complete the MCQ and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLSdv2Wm-fcRbMqEboRAmpTmSVVfWKOZzgOgEXudiIqKzgI4nsw/viewform).
 
 ## 2 · Tokens, embeddings and attention
 
@@ -32,7 +41,7 @@ A model does not read raw text directly. A **tokenizer** turns text into IDs; an
 
 **Check yourself:** Why does a causal model mask future positions, and why is tokenization different from an embedding lookup?
 
-**Module 2 quiz:** [Complete the MCQ and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLSdbwqEepfrk3N4DhAwhjg01XV4dPt7iqTin3noWnG_c7DYczg/viewform). Enter your name and email so the maintainer can identify your response. These are short checkpoints, reviewed by the maintainer; they are not automatically graded.
+**Module 2 quiz:** [Complete the MCQ and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLSdbwqEepfrk3N4DhAwhjg01XV4dPt7iqTin3noWnG_c7DYczg/viewform).
 
 ## 3 · Language models and generation
 
@@ -55,7 +64,7 @@ Retrieval finds existing text that is similar to a query; it does not itself gen
 2. Call `retrieve("When is the assignment due?", k=2)` and record both texts and scores. Predict and then test `retrieve("Where is the lab?", k=2)` and `retrieve("Who is the course director?", k=2)`.
 3. For each query, check the returned text yourself: does it actually contain the requested information? Explain why the highest-ranked result can still be irrelevant, particularly when no document contains the answer. A similarity score is not a guarantee of a correct answer.
 
-**Module 3 quiz:** [Complete the MCQ and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLScGwGNEan0iKf-Tc0aQOq03y3_75PGMaicWvINrlUQw3GjVpg/viewform). Enter your name and email so the maintainer can identify your response. These are short checkpoints, reviewed by the maintainer; they are not automatically graded.
+**Module 3 quiz:** [Complete the MCQ and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLScGwGNEan0iKf-Tc0aQOq03y3_75PGMaicWvINrlUQw3GjVpg/viewform).
 
 ## 4 · BERT and classification
 
@@ -65,11 +74,11 @@ BERT is an encoder model that uses context on both sides of a token. Masked lang
 
 **Notebook:** [BERT workshop in Colab](https://colab.research.google.com/github/cssanchit/Intern-Project-Trustworthy-AI-GenAI/blob/main/notebooks/session-material/02-bert.ipynb). Start with **Task 1: Building BERT from scratch**. Work through embeddings, attention, encoder layers and the forward pass. Predict and then record input and output shapes; explain what the `[CLS]` representation is used for.
 
-The later Fakeddit data and fine-tuning cells use external downloads, a large dataset and additional packages; availability and permissions can vary. In the supplied Fakeddit files, `2_way_label` 0 means false and 1 means true; the notebook reports precision, recall and F1 for the false class (0). Verify the mapping if you use a different dataset version. Read its steps and, if resources permit, run them on a GPU. Record the dataset source, split, label, model, metrics and any error. Compare training and evaluation and explain why a test split must be kept separate. Do not treat a single score as proof of generalisation.
+**For module completion**, keep the input shape, output probability shape and your explanation of the role of `[CLS]` from Task 1. Tasks 2–3 are a GPU extension that uses external downloads and a large dataset. In the supplied Fakeddit files, `2_way_label` 0 means false and 1 means true; the notebook reports precision, recall and F1 for the false class (0). Verify the mapping if you use a different dataset version. Read its steps and, if resources permit, run them on a GPU. Record the dataset source, split, label, model, metrics and any error. Compare training and evaluation and explain why a test split must be kept separate. Do not treat a single score as proof of generalisation.
 
 **Check yourself:** How does BERT's bidirectional context differ from a causal model's mask?
 
-**Module 4 quiz:** [Complete the MCQ and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLScA_sAi1EMB4YJwz0rfR_JU-EyobakxTREB-1-EIHNHe46pFg/viewform). Enter your name and email so the maintainer can identify your response. These are short checkpoints, reviewed by the maintainer; they are not automatically graded.
+**Module 4 quiz:** [Complete the MCQ and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLScA_sAi1EMB4YJwz0rfR_JU-EyobakxTREB-1-EIHNHe46pFg/viewform).
 
 ## 5 · Fine-tuning and LoRA
 
@@ -81,13 +90,13 @@ After running the toy exercise, draw a frozen weight matrix `W`, a low-rank upda
 
 **Check yourself:** How many parameters are in `W`, and in `B` (`4 × 1`) plus `A` (`1 × 4`)? Answer: 16 versus 8. Biases and other trainable layers are excluded in this toy comparison.
 
-**Module 5 quiz:** [Complete the MCQ and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLSd42yRlIQA_ieOnALWXC5e0aMEGJlZ7HBoqZkY2kBELPHehlA/viewform). Enter your name and email so the maintainer can identify your response. These are short checkpoints, reviewed by the maintainer; they are not automatically graded.
+**Module 5 quiz:** [Complete the MCQ and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLSd42yRlIQA_ieOnALWXC5e0aMEGJlZ7HBoqZkY2kBELPHehlA/viewform).
 
 ## 6 · LLM safety and evaluation — access required
 
 This supervised module is available after review. Complete the earlier modules first, then [request access to the LLM safety material](https://docs.google.com/forms/d/e/1FAIpQLSdn9CGO8Pv7o66iSpNIMweiI8b6-O5lBdXnJT4f9AiCK6qUOg/viewform). Provide your name, college or university, Google account email, and learning purpose, and upload one student ID image or PDF (up to 10 MB). You may cover sensitive numbers not needed to verify student status. Google sign-in is required for the upload. Submitting the form does not grant access automatically. The maintainer will review your request and, if approved, grant that Google account Viewer access to the restricted safety material in Drive. Open the notebook in Colab and save your own copy before making changes. You may continue to section 7 while waiting.
 
-After access is approved and you complete this module, take the [Module 6 quiz and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLSeIZcn6OCvK10Avr6q50QHjwO1LYR9n9cl1Ls3pr0YjQPVABg/viewform). Enter your name and email; responses are reviewed by the maintainer.
+After access is approved and you complete this module, take the [Module 6 quiz and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLSeIZcn6OCvK10Avr6q50QHjwO1LYR9n9cl1Ls3pr0YjQPVABg/viewform).
 
 ## 7 · Explainability
 
@@ -97,12 +106,12 @@ An explanation estimates which input features influenced a selected model output
 
 Keep the original and changed text, predicted scores, two explanations, the method settings and one limitation. Explain whether deleting a word gives the same answer as an attribution and why the baseline matters.
 
-**Module 7 quiz:** [Complete the MCQ and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLScREQBFf9hE1y-z4dhY0aWoL2zvlwkSR0HXp5IwodVzDuLOcA/viewform). Enter your name and email so the maintainer can identify your response. These are short checkpoints, reviewed by the maintainer; they are not automatically graded.
+**Module 7 quiz:** [Complete the MCQ and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLScREQBFf9hE1y-z4dhY0aWoL2zvlwkSR0HXp5IwodVzDuLOcA/viewform).
 
 ## What to submit or keep
 
-For each completed section, keep the Colab notebook or a viewable link and a short record containing: prediction, experiment, observed output, explanation, environment and sources. Record failures and incomplete sections honestly. If this is a supervised internship, agree with the maintainer how to share work privately. No credentials, private training data or private paths in public issues or pull requests.
+Keep the worked calculation for module 1. For each practical module, save your Colab copy and a short note with your prediction, the setting you changed, the observed output, your explanation, the runtime and your sources. Complete the quiz at the end of each module you finish. Record failures and incomplete sections honestly. If this is a supervised internship, agree with the maintainer how to share work privately. No credentials, private training data or private paths in public issues or pull requests.
 
-Finish with a one-page reflection: choose one concept, explain it in your own words, show one experiment, and describe one limitation and one question you would investigate next. No separate assistant application is required.
+Finish with a one-page reflection: choose one concept, explain it in your own words, show one experiment, and describe one limitation and one question you would investigate next.
 
 Use the [concept and interview guide](INTERVIEW-PREPARATION.md) to practise explaining the experiments you actually completed.

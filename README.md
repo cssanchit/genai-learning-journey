@@ -16,6 +16,8 @@ The goal is to understand concepts, run experiments and explain what you observe
 
 [**Start the step-by-step guide →**](ASSIGNMENTS.md)
 
+Begin with the short written exercise in module 1. Modules 2–5 and 7 use public Colab notebooks. Each module ends with a quiz. After module 5, request access to module 6 and continue with module 7 while your request is reviewed.
+
 Use the [concept and interview guide](INTERVIEW-PREPARATION.md) to review the ideas and explain your own observations after each module.
 
 ## How to work
