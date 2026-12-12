@@ -64,6 +64,18 @@ Retrieval finds existing text that is similar to a query; it does not itself gen
 2. Call `retrieve("When is the assignment due?", k=2)` and record both texts and scores. Predict and then test `retrieve("Where is the lab?", k=2)` and `retrieve("Who is the course director?", k=2)`.
 3. For each query, check the returned text yourself: does it actually contain the requested information? Explain why the highest-ranked result can still be irrelevant, particularly when no document contains the answer. A similarity score is not a guarantee of a correct answer.
 
+**Try a question in your own words.** Rewrite the deadline question without using “assignment” or “due”. Keep the documents and model fixed. In a new cell below the retrieval example, run the following with your own wording.
+
+```python
+queries = ["When is the assignment due?", "When must I hand in my work?"]
+for query in queries:
+    print(query)
+    for rank, (passage, score) in enumerate(retrieve(query, k=2), start=1):
+        print(rank, round(score, 3), passage)
+```
+
+Record the rank of the passage containing the deadline for each query. If it falls outside the first two results, write “missing from top two”. Now compare with the course director question. How would you tell the difference between a passage the search missed and information absent from the collection? Check all five original documents before answering.
+
 **Module 3 quiz:** [Complete the MCQ and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLScGwGNEan0iKf-Tc0aQOq03y3_75PGMaicWvINrlUQw3GjVpg/viewform).
 
 ## 4 · BERT and classification
