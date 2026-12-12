@@ -76,10 +76,29 @@ for query in queries:
 
 Record the rank of the passage containing the deadline for each query. If it falls outside the first two results, write “missing from top two”. Now compare with the course director question. How would you tell the difference between a passage the search missed and information absent from the collection? Check all five original documents before answering.
 
+#### Did search miss the evidence?
+
+Imagine you need proof of attendance. Before running the next cell, predict which question will retrieve the certificate passage first. Keep the same five documents. Run this cell and compare the first two results with the full ranking.
+
+```python
+for question in [
+    "When will I receive my attendance certificate?",
+    "When do I receive proof that I completed the workshop?",
+    "Who is the course director?",
+]:
+    print(question)
+    for rank, (passage, score) in enumerate(retrieve(question, k=len(documents)), 1):
+        print(rank, round(score, 3), passage)
+```
+
+**Keep in your notes.** For each question, record the rank of the supporting passage or write “absent”. Would reading only two results be enough? Check the wording carefully. Does an attendance certificate prove that someone completed every task?
+
 <details>
 <summary>Check your results after trying your own question</summary>
 
 The five documents give an embedding shape of `(5, 384)`. In one CPU run, the passage saying “Friday at 5 pm” ranked first for both example questions. Its cosine similarity fell from 0.714 to 0.477 after rewording. The rank stayed the same because the other passages still scored lower. Your wording and scores can differ.
+
+In the same run, the certificate passage ranked first for the direct question and third for the question about proof of completion. Looking beyond two results recovered the passage. It specifies when attendance certificates are sent, but gives no guarantee about proof of task completion. Report the rank you observe and quote the words that support your conclusion.
 
 The lab question retrieved the second-floor location first. For the director question, the highest-ranked passage was about certificates. None of the five documents names a director, so increasing the number of results cannot supply the answer. If a document does contain the answer but falls outside the first two results, that is a retrieval miss.
 
