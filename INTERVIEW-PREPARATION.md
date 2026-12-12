@@ -2,6 +2,8 @@
 
 Use these questions after the corresponding modules. Support answers with your own notebook outputs and record what you did not run. The aim is to explain the concepts and evidence, not memorise a script.
 
+For explanations and practical steps, return to the [module guide](ASSIGNMENTS.md). The worked evaluation example is in module 1; notebook and quiz links appear in their respective modules.
+
 ## 1 · Training and evaluation
 
 Explain training versus inference and the roles of training, validation and test sets. Using the worked example in module 1, calculate precision and recall for the positive class and explain why 87% accuracy alone is incomplete. Describe what data leakage would do to an evaluation and give one way to prevent it.
@@ -16,7 +18,7 @@ Draw a small causal attention mask. Explain why a token cannot attend to later p
 
 Explain next-token prediction, the difference between training and generation, and the role of temperature. Compare encoder-only, decoder-only and encoder–decoder models using an example from the workshop.
 
-Use your retrieval results to describe the query, document vectors, ranking and a case where the highest-ranked result did not answer the question. A high similarity is not proof of correctness; describe how you checked the returned text.
+Use your retrieval results to describe the query, document vectors and ranking. If a highest-ranked result did not answer its question, discuss that example; otherwise, explain why such a mismatch could occur. A high similarity is not proof of correctness; describe how you checked the returned text.
 
 ## 4 · BERT and evaluation
 
