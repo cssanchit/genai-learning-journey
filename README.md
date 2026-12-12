@@ -16,6 +16,8 @@ The goal is to understand concepts, run experiments and explain what you observe
 
 [**Start the step-by-step guide →**](ASSIGNMENTS.md)
 
+Use the [concept and interview guide](INTERVIEW-PREPARATION.md) to review the ideas and explain your own observations after each module.
+
 ## How to work
 
 Start each section with the concept, predict an outcome, run the indicated notebook cells, and write down what happened. Open the notebook in Colab, save your own copy, and run cells in order. Keep the environment, model, data, settings and any failures with your observations. Use GPU where the notebook needs it. Some advanced workshop material requires external access or additional setup; the guide calls these out.

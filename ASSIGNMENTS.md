@@ -14,6 +14,8 @@ Before opening the notebooks, explain the difference between **training** (updat
 
 **Checkpoint:** Training loss going down does not by itself guarantee good performance on new data. A test set must not be used to tune the model repeatedly.
 
+**Worked evaluation example:** A classifier evaluates 100 examples: 10 are positive and 90 are negative. It predicts 6 of the positives and incorrectly flags 9 negatives. Thus TP = 6, FN = 4, FP = 9 and TN = 81. Accuracy is `(6 + 81) / 100 = 87%`, but positive-class precision is `6 / (6 + 9) = 40%` and recall is `6 / (6 + 4) = 60%`. Explain why accuracy alone hides the missed positives and false alarms. Check the positive label before calculating metrics on another dataset.
+
 **Module 1 quiz:** [Complete the MCQ and optional feedback form](https://docs.google.com/forms/d/e/1FAIpQLSdv2Wm-fcRbMqEboRAmpTmSVVfWKOZzgOgEXudiIqKzgI4nsw/viewform). Enter your name and email so the maintainer can identify your response. These are short checkpoints, reviewed by the maintainer; they are not automatically graded.
 
 ## 2 · Tokens, embeddings and attention
@@ -102,3 +104,5 @@ Keep the original and changed text, predicted scores, two explanations, the meth
 For each completed section, keep the Colab notebook or a viewable link and a short record containing: prediction, experiment, observed output, explanation, environment and sources. Record failures and incomplete sections honestly. If this is a supervised internship, agree with the maintainer how to share work privately. No credentials, private training data or private paths in public issues or pull requests.
 
 Finish with a one-page reflection: choose one concept, explain it in your own words, show one experiment, and describe one limitation and one question you would investigate next. No separate assistant application is required.
+
+Use the [concept and interview guide](INTERVIEW-PREPARATION.md) to practise explaining the experiments you actually completed.
