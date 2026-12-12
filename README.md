@@ -4,6 +4,10 @@ This student project introduces generative AI concepts through training notebook
 
 The goal is to understand concepts, run experiments and explain what you observe. Some experiments use a GPU and download pretrained models or datasets; see the guide for each step.
 
+[**Start with Module 1 →**](ASSIGNMENTS.md#1--foundations-learning-from-data)
+
+Looking for computer vision? Explore the [face verification project](https://github.com/cssanchit/Intern-Project-Trustworthy-AI-Face-Verification).
+
 ## Learning path
 
 1. **[ML foundations](ASSIGNMENTS.md#1--foundations-learning-from-data)** — learn training, inference and evaluation.
